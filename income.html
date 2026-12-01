@@ -3,19 +3,17 @@
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Income History - Bursar</title>
+    <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="income.css">
     <script src="connection.js"></script>
     <script src="currency.js"></script>
 </head>
 <body>
-    <div class="glow-container">
-        <div class="glow-blob color-purple"></div>
-        <div class="glow-blob color-blue"></div>
-    </div>
+
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -27,14 +25,14 @@
 
         <div class="sidebar-links">
             <button class="sidebar-link" onclick="window.electronAPI.changePage('dashboard.html')">Dashboard</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('setup.html')">Financial Setup</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('loan.html')">Loans &amp; Tuition</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('history.html')">Expense History</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('income.html')" style="background-color: #1f1f23;">Income History</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('setup.html')">Financial setup</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('loan.html')">Loans &amp; tuition</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('history.html')">Expense history</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('income.html')" style="background-color: var(--raised);">Income history</button>
             <button class="sidebar-link" onclick="window.electronAPI.changePage('settings.html')">Settings</button>
         </div>
 
-        <button class="sign-out-btn" id="signOutBtn">Sign Out</button>
+        <button class="sign-out-btn" id="signOutBtn">Sign out</button>
     </nav>
 
     <header class="top-bar">
@@ -47,15 +45,15 @@
     </header>
 
     <main class="dashboard-content">
-        <h1>Income History</h1>
-        <p class="subtitle">Review where your money has been coming from.</p>
+        <h1>Income history</h1>
+        <p class="subtitle">Where your money has come from</p>
 
         <div class="cards-layout" style="height: calc(100% - 80px);">
             <section class="semester-card history-card">
                 <div class="semester-header" style="margin-bottom: 12px;">
-                    <span class="semester-title">All Income</span>
+                    <span class="semester-title">All income</span>
                     <div class="header-actions">
-                        <button class="log-income-btn" id="logIncomeBtn">+ Log Income</button>
+                        <button class="log-income-btn" id="logIncomeBtn">Log income</button>
                     </div>
                 </div>
 
@@ -63,7 +61,7 @@
                     <button class="tab-btn active" id="tab-monthly" onclick="setTab('monthly')">Monthly</button>
                     <button class="tab-btn" id="tab-weekly" onclick="setTab('weekly')">Weekly</button>
                     <button class="tab-btn" id="tab-daily" onclick="setTab('daily')">Daily</button>
-                    <button class="tab-btn" id="tab-all" onclick="setTab('all')">All-Time</button>
+                    <button class="tab-btn" id="tab-all" onclick="setTab('all')">All time</button>
                     <div class="filter-bar">
                         <div class="filter-field">
                             <label for="filterCategory">Source</label>
@@ -117,7 +115,7 @@
     <div class="modal-overlay" id="incomeModalOverlay">
         <div class="modal-card">
             <div class="modal-header">
-                <span class="modal-title" id="incomeModalTitleText">Log Income</span>
+                <span class="modal-title" id="incomeModalTitleText">Log income</span>
                 <button class="modal-close-btn" id="closeIncomeModalBtn">✕</button>
             </div>
 
@@ -147,7 +145,7 @@
 
                 <p class="inline-warning" id="incomeError"></p>
 
-                <button class="modal-submit-btn" id="submitIncomeBtn">Log Income</button>
+                <button class="modal-submit-btn" id="submitIncomeBtn">Log income</button>
             </div>
 
             <button class="steady-income-toggle" id="steadyIncomeToggleBtn" type="button">+ Set up steady income</button>
@@ -155,17 +153,17 @@
             <div class="steady-income-section collapsible-section collapsed" id="steadyIncomeSection">
                 <div class="steady-income-title-row">
                     <p class="steady-income-desc">Have a steady source, like a campus job? Set it once with a start date and it'll auto-log itself on payday.</p>
-                    <button class="remove-second-goal-btn" id="deleteSteadyIncomeBtn" type="button" title="Remove this income source" style="display: none;">🗑 Remove</button>
+                    <button class="remove-second-goal-btn" id="deleteSteadyIncomeBtn" type="button" title="Remove this income source" style="display: none;">Remove</button>
                 </div>
 
                 <div class="field">
-                    <label for="steadyJobName">Job / Source Name</label>
+                    <label for="steadyJobName">Job / source name</label>
                     <input type="text" id="steadyJobName" placeholder="Campus library, tutoring...">
                 </div>
 
                 <div class="field-row">
                     <div class="field">
-                        <label for="steadyPayAmount">Pay Amount</label>
+                        <label for="steadyPayAmount">Pay amount</label>
                         <div class="dollar-input">
                             <span class="dollar-sign">$</span>
                             <input type="number" id="steadyPayAmount" min="0" step="1" placeholder="0">
@@ -182,26 +180,25 @@
                 </div>
 
                 <div class="field">
-                    <label for="steadyStartDate">First Payday <span class="field-hint">(next one auto-logs on schedule)</span></label>
+                    <label for="steadyStartDate">First payday <span class="field-hint">(next one auto-logs on schedule)</span></label>
                     <input type="date" id="steadyStartDate">
                 </div>
 
                 <p class="inline-warning" id="steadyIncomeError"></p>
 
-                <button class="modal-submit-btn" id="saveSteadyIncomeBtn">Save Steady Income</button>
+                <button class="modal-submit-btn" id="saveSteadyIncomeBtn">Save steady income</button>
             </div>
         </div>
     </div>
 
     <div class="modal-overlay" id="congratsModalOverlay">
         <div class="modal-card congrats-modal-card">
-            <div class="congrats-icon">🎉</div>
-            <div class="congrats-title" id="congratsTitleText">Congratulations!</div>
+            <div class="congrats-title" id="congratsTitleText">Income logged</div>
             <p class="congrats-subtitle" id="congratsSubtitleText">Your income has been logged.</p>
 
             <div class="congrats-limits" id="congratsLimits"></div>
 
-            <button class="modal-submit-btn" id="closeCongratsBtn">Nice!</button>
+            <button class="modal-submit-btn" id="closeCongratsBtn">Done</button>
         </div>
     </div>
     
@@ -523,7 +520,7 @@
             }
 
             let cumulativePercent = 0;
-            let svgPaths = `<circle r="1" cx="0" cy="0" fill="#26262b"></circle>`;
+            let svgPaths = `<circle r="1" cx="0" cy="0" fill="#232325"></circle>`;
             let legendHTML = '';
 
             const sortedCategoryTotals = Object.entries(categoryTotals).sort((a, b) => a[0].localeCompare(b[0]));
@@ -555,7 +552,7 @@
                 const largeArcFlag = slicePercent > 0.5 ? 1 : 0;
                 const pathData = `M 0 0 L ${startX} ${startY} A 1 1 0 ${largeArcFlag} 1 ${endX} ${endY} Z`;
 
-                svgPaths += `<path d="${pathData}" fill="${color}" stroke="#131316" stroke-width="0.015" class="pie-slice" data-desc="${escapeHtml(tag)} Total" data-amount="${amount.toFixed(2)}" data-tag="${escapeHtml(tag)}"></path>`;
+                svgPaths += `<path d="${pathData}" fill="${color}" stroke="#19191b" stroke-width="0.015" class="pie-slice" data-desc="${escapeHtml(tag)} Total" data-amount="${amount.toFixed(2)}" data-tag="${escapeHtml(tag)}"></path>`;
             }
 
             container.innerHTML = `<svg viewBox="-1 -1 2 2" class="daily-pie-chart">${svgPaths}</svg>`;
@@ -659,7 +656,7 @@
         function fireConfetti() {
             const container = document.getElementById('confettiContainer');
             container.innerHTML = '';
-            const colors = ['#6366f1', '#3b82f6', '#4ade80', '#eab308', '#ec4899', '#a855f7'];
+            const colors = ['#e0a84e', '#3b82f6', '#4ade80', '#eab308', '#ec4899', '#a855f7'];
             for (let i = 0; i < 60; i++) {
                 const piece = document.createElement('div');
                 piece.className = 'confetti-piece';
@@ -743,18 +740,18 @@
 
             const { roundedWeekday, roundedWeekend, weightFactor, data, totalIncomeLogged, totalSpentAllSources } = stats;
 
-            congratsTitleText.innerText = customTitle || 'Congratulations!';
+            congratsTitleText.innerText = customTitle || 'Income logged';
 
             if (data.noFixedBudget) {
                 congratsSubtitleText.innerText = customSubtitle || "Your income has been logged. Here's where things stand this semester:";
                 congratsLimits.innerHTML = `
                     <div class="congrats-limit-box">
                         <span class="congrats-limit-value">${getCurrencySymbol()}${Math.round(totalIncomeLogged).toLocaleString()}</span>
-                        <span class="congrats-limit-label">Income Logged</span>
+                        <span class="congrats-limit-label">Income logged</span>
                     </div>
                     <div class="congrats-limit-box">
                         <span class="congrats-limit-value">${getCurrencySymbol()}${Math.round(totalSpentAllSources).toLocaleString()}</span>
-                        <span class="congrats-limit-label">Total Spent</span>
+                        <span class="congrats-limit-label">Total spent</span>
                     </div>
                 `;
             } else if (weightFactor !== 1) {
@@ -762,11 +759,11 @@
                 congratsLimits.innerHTML = `
                     <div class="congrats-limit-box">
                         <span class="congrats-limit-value">${getCurrencySymbol()}${roundedWeekday.toLocaleString()}</span>
-                        <span class="congrats-limit-label">Weekday Limit</span>
+                        <span class="congrats-limit-label">Weekday limit</span>
                     </div>
                     <div class="congrats-limit-box">
                         <span class="congrats-limit-value">${getCurrencySymbol()}${roundedWeekend.toLocaleString()}</span>
-                        <span class="congrats-limit-label">Weekend Limit</span>
+                        <span class="congrats-limit-label">Weekend limit</span>
                     </div>
                 `;
             } else {
@@ -774,7 +771,7 @@
                 congratsLimits.innerHTML = `
                     <div class="congrats-limit-box">
                         <span class="congrats-limit-value">${getCurrencySymbol()}${roundedWeekday.toLocaleString()}</span>
-                        <span class="congrats-limit-label">Daily Limit</span>
+                        <span class="congrats-limit-label">Daily limit</span>
                     </div>
                 `;
             }
@@ -889,10 +886,14 @@
             monthly: 30
         };
 
-        function addInterval(dateString, frequency) {
-            const days = FREQUENCY_DAYS[frequency] || 7;
+        function addInterval(dateString, frequency, dayOfMonth) {
             const d = new Date(dateString + 'T00:00:00');
-            d.setDate(d.getDate() + days);
+            if (frequency === 'monthly') {
+                d.setMonth(d.getMonth() + 1, 1);
+                d.setDate(Math.min(dayOfMonth, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
+            } else {
+                d.setDate(d.getDate() + (FREQUENCY_DAYS[frequency] || 7));
+            }
             return getLocalISO(d);
         }
 
@@ -917,36 +918,40 @@
             if (!steady || !steady.payAmount || !steady.startDate) return;
 
             const today = todayISO();
-            let nextPayday = steady.nextPaydayDate || steady.startDate;
-            let changed = false;
+            const lastPayday = steady.nextPaydayDate || steady.startDate;
+            const payDay = new Date(steady.startDate + 'T00:00:00').getDate();
+            let nextPayday = lastPayday;
             let paydaysLogged = 0;
             let totalLogged = 0;
             const income = await loadIncome();
 
             while (nextPayday && nextPayday <= today) {
-                income.push({
-                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-                    amount: steady.payAmount,
-                    description: steady.jobName || 'Steady Income',
-                    tag: 'Job/Wages',
-                    date: nextPayday
-                });
-                totalLogged += Number(steady.payAmount) || 0;
-                paydaysLogged++;
-                nextPayday = addInterval(nextPayday, steady.payFrequency);
-                changed = true;
+                // Skip paydays already logged by a run whose marker save failed.
+                if (!income.some((e) => e.steadyPayday && e.date === nextPayday)) {
+                    income.push({
+                        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                        amount: steady.payAmount,
+                        description: steady.jobName || 'Steady Income',
+                        tag: 'Job/Wages',
+                        date: nextPayday,
+                        steadyPayday: true
+                    });
+                    totalLogged += Number(steady.payAmount) || 0;
+                    paydaysLogged++;
+                }
+                nextPayday = addInterval(nextPayday, steady.payFrequency, payDay);
             }
 
-            if (changed) {
+            if (nextPayday !== lastPayday) {
                 steady.nextPaydayDate = nextPayday;
-                const incomeSaved = await saveIncome(income);
+                if (paydaysLogged && !(await saveIncome(income))) return;
                 const steadySaved = await saveSteadyIncome(steady);
-                if (!incomeSaved || !steadySaved) return;
+                if (!steadySaved || !paydaysLogged) return;
 
                 const subtitle = paydaysLogged > 1
-                    ? `Successfully auto-logged ${formatCurrency(totalLogged)} from ${paydaysLogged} paydays for ${escapeHtml(steady.jobName || 'your steady income')}.`
-                    : `Successfully auto-logged ${formatCurrency(totalLogged)} from ${escapeHtml(steady.jobName || 'your steady income')}.`;
-                showCongratsModal('Payday!', subtitle);
+                    ? `Auto-logged ${formatCurrency(totalLogged)} from ${paydaysLogged} paydays for ${escapeHtml(steady.jobName || 'your steady income')}.`
+                    : `Auto-logged ${formatCurrency(totalLogged)} from ${escapeHtml(steady.jobName || 'your steady income')}.`;
+                showCongratsModal('Payday', subtitle);
             }
         }
 
@@ -1081,8 +1086,8 @@
             const modalTitleText = document.getElementById('incomeModalTitleText');
 
             if (entry) {
-                modalTitleText.innerText = 'Edit Income';
-                submitIncomeBtn.innerText = 'Save Changes';
+                modalTitleText.innerText = 'Edit income';
+                submitIncomeBtn.innerText = 'Save changes';
 
                 incomeAmountInput.value = entry.amount;
                 incomeDescriptionInput.value = entry.description || '';
@@ -1091,8 +1096,8 @@
                 selectedTag = entry.tag;
                 await renderCategoryTags(true);
             } else {
-                modalTitleText.innerText = 'Log Income';
-                submitIncomeBtn.innerText = 'Log Income';
+                modalTitleText.innerText = 'Log income';
+                submitIncomeBtn.innerText = 'Log income';
 
                 incomeAmountInput.value = '';
                 incomeDescriptionInput.value = '';
@@ -1175,16 +1180,16 @@
             const saved = await saveIncome(income);
 
             submitIncomeBtn.disabled = false;
-            submitIncomeBtn.innerText = isEditing ? 'Save Changes' : 'Log Income';
+            submitIncomeBtn.innerText = isEditing ? 'Save changes' : 'Log income';
             if (!saved) return;
 
             closeIncomeModal();
             renderHistoryView();
 
             if (!isEditing) {
-                showCongratsModal('Income Logged!', `Successfully added ${formatCurrency(amount)} to your history.`);
+                showCongratsModal('Income logged', `Added ${formatCurrency(amount)} to your history.`);
             } else {
-                showCongratsModal('Changes Saved!', `Your income entry has been successfully updated.`, false);
+                showCongratsModal('Changes saved', 'Your income entry is updated.', false);
             }
         });
 
@@ -1219,7 +1224,7 @@
             const saved = await saveSteadyIncome(steady);
 
             saveSteadyIncomeBtn.disabled = false;
-            saveSteadyIncomeBtn.innerText = 'Save Steady Income';
+            saveSteadyIncomeBtn.innerText = 'Save steady income';
             if (!saved) return;
 
             await processSteadyIncomePaydays();

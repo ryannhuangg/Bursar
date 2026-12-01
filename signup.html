@@ -3,42 +3,34 @@
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Bursar</title>
-    <link rel="stylesheet" href="aurora.css">
+    <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="signup.css">
 </head>
 <body>
-    <div class="aurora-bg">
-        <div class="aurora-layer aurora-layer-1"></div>
-        <div class="aurora-layer aurora-layer-2"></div>
-        <div class="aurora-layer aurora-layer-3"></div>
-        <div class="aurora-grain"></div>
-        <div class="aurora-vignette"></div>
-    </div>
-    <script src="aurora.js"></script>
     
     <main class="auth-content">
         <div class="login-container">
-            <h2>Expenses at a glance!</h2>
-            <p>Sign up for free.</p>
+            <h2>Create your account</h2>
+            <p>Free. Takes a minute to set up your semester</p>
 
             <div class="name-group">
                 <div class="input-group">
-                    <label for="firstName">First Name</label>
+                    <label for="firstName">First name</label>
                     <input type="text" id="firstName" placeholder="John">
                 </div>
 
                 <div class="input-group">
-                    <label for="lastName">Last Name</label>
+                    <label for="lastName">Last name</label>
                     <input type="text" id="lastName" placeholder="Doe">
                 </div>
             </div>
 
             <div class="input-group">
-                <label for="email">Email Address</label>
+                <label for="email">Email address</label>
                 <input type="email" id="email" placeholder="name@school.edu">
             </div>
 
@@ -51,14 +43,14 @@
             </div>
 
             <div class="input-group">
-                <label for="repeatPassword">Repeat Password</label>
+                <label for="repeatPassword">Repeat password</label>
                 <div class="password-wrapper">
                     <input type="password" id="repeatPassword" placeholder="••••••••">
                     <button type="button" class="toggle-password" data-target="repeatPassword">Show</button>
                 </div>
             </div>
 
-            <button id="signUpBtn" class="primary-btn">Sign Up</button>
+            <button id="signUpBtn" class="primary-btn">Sign up</button>
            <div class="separator"> 
                 <span>or
                 </span>
@@ -116,7 +108,7 @@
             
             if (response.success) {
                 errorMsg.style.color = "green";
-                errorMsg.innerText = "Success! Directing to login...";
+                errorMsg.innerText = "Account created. Taking you to log in…";
                 setTimeout(() => {
                     window.electronAPI.changePage('login.html');
                 }, 1500);

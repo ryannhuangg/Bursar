@@ -3,20 +3,18 @@
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Setup - Bursar</title>
+    <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="setup.css">
     <link rel="stylesheet" href="settings.css">
     <script src="connection.js"></script>
     <script src="currency.js"></script>
 </head>
 <body>
-    <div class="glow-container">
-        <div class="glow-blob color-purple"></div>
-        <div class="glow-blob color-blue"></div>
-    </div>
+
 
     <div class="wizard-shell">
         <section class="wizard-panel">
@@ -42,7 +40,7 @@
                     </div>
 
                     <div class="field">
-                        <label for="schoolName">College / University</label>
+                        <label for="schoolName">College / university</label>
                         <div class="autocomplete-wrapper">
                             <input type="text" id="schoolName" placeholder="e.g., NYU, Ohio State, Dartmouth..." autocomplete="off">
                             <ul class="autocomplete-list" id="schoolSuggestions"></ul>
@@ -52,11 +50,11 @@
 
                     <div class="field-row">
                         <div class="field">
-                            <label for="startDate">Semester Starts</label>
+                            <label for="startDate">Semester starts</label>
                             <input type="date" id="startDate">
                         </div>
                         <div class="field">
-                            <label for="endDate">Semester Ends</label>
+                            <label for="endDate">Semester ends</label>
                             <input type="date" id="endDate">
                         </div>
                     </div>
@@ -69,7 +67,7 @@
                     <p class="step-desc">How much money do you have to survive this timeline? Break it down below.</p>
 
                     <div class="field" id="checkingSavingsField">
-                        <label for="checkingSavings">Current Cash On Hand <span class="field-hint">(cash, checkings/savings accounts, etc.)</span></label>
+                        <label for="checkingSavings">Current cash on hand <span class="field-hint">(cash, checkings/savings accounts, etc.)</span></label>
                         <div class="dollar-input">
                             <span class="dollar-sign">$</span>
                             <input type="number" id="checkingSavings" min="0" step="1" placeholder="0">
@@ -77,7 +75,7 @@
                     </div>
 
                     <div class="field" id="financialAidField">
-                        <label for="financialAidRefund">Financial Aid <span class="field-hint">(you can add this later with the "Add Income" feature)</span></label>
+                        <label for="financialAidRefund">Financial aid <span class="field-hint">(you can add this later with the "Add Income" feature)</span></label>
                         <div class="dollar-input">
                             <span class="dollar-sign">$</span>
                             <input type="number" id="financialAidRefund" min="0" step="1" placeholder="0">
@@ -85,7 +83,7 @@
                     </div>
 
                     <div class="field" id="parentContributionField">
-                        <label for="parentContribution">Family &amp; External Support <span class="field-hint">(you can add this later with the "Add Income" feature)</span></label>
+                        <label for="parentContribution">Family &amp; external support <span class="field-hint">(you can add this later with the "Add Income" feature)</span></label>
                         <div class="dollar-input">
                             <span class="dollar-sign">$</span>
                             <input type="number" id="parentContribution" min="0" step="1" placeholder="0">
@@ -103,7 +101,7 @@
                     <p class="step-desc">Before groceries or going out, this money is already spoken for.</p>
 
                     <div class="field">
-                        <label for="rentUtilities">Rent &amp; Utilities <span class="field-hint">(per month, if off-campus)</span></label>
+                        <label for="rentUtilities">Rent &amp; utilities <span class="field-hint">(per month, if off-campus)</span></label>
                         <div class="dollar-input">
                             <span class="dollar-sign">$</span>
                             <input type="number" id="rentUtilities" min="0" step="1" placeholder="0">
@@ -111,7 +109,7 @@
                     </div>
 
                     <div class="field">
-                        <label for="oneTimeExpenses">One-Time Expected Hits <span class="field-hint">(textbooks, access codes, etc.)</span></label>
+                        <label for="oneTimeExpenses">One-Time expected hits <span class="field-hint">(textbooks, access codes, etc.)</span></label>
                         <div class="dollar-input">
                             <span class="dollar-sign">$</span>
                             <input type="number" id="oneTimeExpenses" min="0" step="1" placeholder="0">
@@ -124,19 +122,19 @@
                     <p class="step-desc">Fridays, Saturdays, and Sundays usually cost more. How much more should we weight your weekend budget compared to a weekday?</p>
 
                     <div class="field">
-                        <label for="weekendWeight">Weekend Multiplier: <span id="weightValDisplay" style="color: #6366f1; font-weight: bold; font-size: 16px;">1.5</span>x</label>
+                        <label for="weekendWeight">Weekend multiplier <span id="weightValDisplay" style="color: var(--accent); font-weight: 500; font-size: 16px;">1.5</span>x</label>
                         <input type="range" id="weekendWeight" class="slider-input" min="1" max="3" step="0.1" value="1.5">
                         <p class="field-hint" style="margin-top: 12px;">A 1.5x multiplier means you get 50% more budget on Fri/Sat/Sun, while a 2x doubles it. Your weekday limits will drop to compensate.</p>
                     </div>
 
                     <div class="weight-preview-box" id="weightPreviewBox">
                         <div class="weight-preview-col">
-                            <span class="weight-preview-label">Weekday Budget</span>
+                            <span class="weight-preview-label">Weekday budget</span>
                             <span class="weight-preview-val" id="previewWeekday">$0</span>
                         </div>
                         <div class="weight-preview-col">
-                            <span class="weight-preview-label">Weekend Budget</span>
-                            <span class="weight-preview-val" id="previewWeekend" style="color: #6366f1;">$0</span>
+                            <span class="weight-preview-label">Weekend budget</span>
+                            <span class="weight-preview-val" id="previewWeekend" style="color: var(--accent);">$0</span>
                         </div>
                     </div>
                 </div>
@@ -147,7 +145,7 @@
 
                     <div id="budgetRealityGroup">
                         <div class="reality-card">
-                            <span class="reality-label">Average Daily Safe Spend</span>
+                            <span class="reality-label">Average daily safe spend</span>
                             <span class="reality-number" id="dailySafeSpendDisplay">$0</span>
                             <span class="reality-caption" id="realityCaption"></span>
                         </div>
@@ -174,8 +172,8 @@
 
                     <div id="noBudgetRealityGroup" class="hidden">
                         <div class="reality-card">
-                            <span class="reality-label">Tracking Mode</span>
-                            <span class="reality-number" style="color: #6366f1;">No Limit</span>
+                            <span class="reality-label">Tracking mode</span>
+                            <span class="reality-number" style="color: var(--accent);">No limit</span>
                             <span class="reality-caption">You won't get a daily spending cap — every purchase you log just adds to your running totals.</span>
                         </div>
 
@@ -192,13 +190,13 @@
             <div class="wizard-nav">
                 <button class="nav-btn back-btn-wizard" id="backBtn">Back</button>
                 <button class="nav-btn primary-btn" id="nextBtn">Next</button>
-                <button class="nav-btn primary-btn hidden" id="finishBtn">Finish Setup</button>
+                <button class="nav-btn primary-btn hidden" id="finishBtn">Finish setup</button>
             </div>
         </section>
 
         <section class="visual-panel">
             <div class="visual-inner">
-                <span class="visual-title">Your Timeline</span>
+                <span class="visual-title">Your timeline</span>
 
                 <div class="timeline-track-wrap">
                     <div class="timeline-track">
@@ -218,25 +216,25 @@
                 <div class="timeline-readout">
                     <div class="timeline-stat">
                         <span class="timeline-stat-value" id="daysElapsedValue">—</span>
-                        <span class="timeline-stat-label">Days In</span>
+                        <span class="timeline-stat-label">Days in</span>
                     </div>
                     <div class="timeline-stat">
                         <span class="timeline-stat-value" id="daysRemainingValue">—</span>
-                        <span class="timeline-stat-label">Days Left</span>
+                        <span class="timeline-stat-label">Days left</span>
                     </div>
                     <div class="timeline-stat">
                         <span class="timeline-stat-value" id="daysTotalValue">—</span>
-                        <span class="timeline-stat-label">Total Days</span>
+                        <span class="timeline-stat-label">Total days</span>
                     </div>
                 </div>
                 <div class="timeline-readout financial-readout" id="financialReadoutRow">
                     <div class="timeline-stat">
                         <span class="timeline-stat-value" id="netRunwayValue">—</span>
-                        <span class="timeline-stat-label">Net Runway</span>
+                        <span class="timeline-stat-label">Net runway</span>
                     </div>
                     <div class="timeline-stat">
                         <span class="timeline-stat-value" id="timelineSafeSpendValue">—</span>
-                        <span class="timeline-stat-label">Avg Daily Spend</span>
+                        <span class="timeline-stat-label">Avg daily spend</span>
                     </div>
                 </div>
             </div>
@@ -245,8 +243,7 @@
 
     <div class="modal-overlay" id="setupCompleteOverlay">
         <div class="modal-card congrats-modal-card">
-            <div class="congrats-icon">🎉</div>
-            <div class="congrats-title">You're all set!</div>
+            <div class="congrats-title">You're set up</div>
             <p class="congrats-subtitle">Your financial plan is ready. Taking you to your dashboard...</p>
         </div>
     </div>
@@ -284,7 +281,7 @@
         function fireConfetti() {
             const container = document.getElementById('confettiContainer');
             container.innerHTML = '';
-            const colors = ['#6366f1', '#3b82f6', '#4ade80', '#eab308', '#ec4899', '#a855f7'];
+            const colors = ['#e0a84e', '#3b82f6', '#4ade80', '#eab308', '#ec4899', '#a855f7'];
             for (let i = 0; i < 60; i++) {
                 const piece = document.createElement('div');
                 piece.className = 'confetti-piece';
@@ -402,14 +399,14 @@
             if (!hintEl) return;
 
             if (state.cityType === 'big') {
-                hintEl.style.color = '#f59e0b';
-                hintEl.innerText = "🏙️ Big city detected. Daily safe spend requirements will be 30% higher.";
+                hintEl.style.color = 'var(--accent)';
+                hintEl.innerText = "Big city: daily costs run about 30% higher.";
             } else if (state.cityType === 'medium') {
-                hintEl.style.color = '#a5aeff';
-                hintEl.innerText = "🏢 Mid-sized city detected. Daily safe spend requirements will be 15% higher.";
+                hintEl.style.color = 'var(--accent-ink)';
+                hintEl.innerText = "Mid-sized city: daily costs run about 15% higher.";
             } else if (school.trim().length > 0) {
-                hintEl.style.color = '#4ade80';
-                hintEl.innerText = "🏡 Standard college town assumed. Standard daily safe spend requirements apply.";
+                hintEl.style.color = 'var(--positive)';
+                hintEl.innerText = "College town: standard daily costs.";
             } else {
                 hintEl.innerText = "";
             }
@@ -426,7 +423,7 @@
 
                 if (val.trim().length > 2) {
                     suggestionsList.style.display = 'block';
-                    suggestionsList.innerHTML = '<li style="color: #71717a;">Searching database...</li>';
+                    suggestionsList.innerHTML = '<li style="color: var(--text-3);">Searching…</li>';
                     
                     debounceTimer = setTimeout(async () => {
                         try {
@@ -454,10 +451,10 @@
                                     suggestionsList.appendChild(li);
                                 });
                             } else {
-                                suggestionsList.innerHTML = '<li style="color: #71717a;">No schools found</li>';
+                                suggestionsList.innerHTML = '<li style="color: var(--text-3);">No schools found</li>';
                             }
                         } catch (error) {
-                            suggestionsList.innerHTML = '<li style="color: #f87171;">Network error. You can still type it manually.</li>';
+                            suggestionsList.innerHTML = '<li style="color: var(--negative);">Network error. You can still type it manually.</li>';
                         }
                     }, 300);
                 } else {
@@ -636,7 +633,7 @@
                 budgetRealityGroup.classList.add('hidden');
                 noBudgetRealityGroup.classList.remove('hidden');
                 financialReadoutRow.classList.add('hidden');
-                realityHeadlineEl.innerText = "You're all set!";
+                realityHeadlineEl.innerText = "You're set up";
                 realitySubEl.innerText = "No daily limit — just log purchases and keep an eye on your totals.";
                 document.getElementById('noBudgetDays').innerText = days;
             } else {
@@ -666,7 +663,7 @@
                 tightnessNote = " That's going to be tight; you don't have a lot of room for surprises.";
             } else {
                 dailyDisplayEl.classList.add('stat-healthy');
-                tightnessNote = " That's a comfortable daily budget! Don't let it tempt you into overspending.";
+                tightnessNote = " That's a comfortable daily budget, so watch for small purchases adding up.";
             }
 
             document.getElementById('realityCaption').innerText = days > 0
@@ -725,9 +722,9 @@
             stepIndicator.innerText = `Step ${position} of ${visibleSteps.length}`;
             
             if (step === 1) {
-                backBtn.style.visibility = 'hidden';
+                backBtn.style.display = 'none';
             } else {
-                backBtn.style.visibility = 'visible';
+                backBtn.style.display = '';
             }
 
             if (step === totalSteps) {

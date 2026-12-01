@@ -5,10 +5,10 @@ let connectionBanner = null;
 (function injectConnectionStyles() {
     const style = document.createElement('style');
     style.textContent = `
-        .conn-banner { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 10000; align-items: center; justify-content: center; gap: 12px; padding: 8px 12px; background: #7f1d1d; color: #ffffff; font-size: 13px; font-weight: 600; }
+        .conn-banner { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 10000; align-items: center; justify-content: center; gap: 12px; padding: 8px 12px; background: var(--negative-soft-bg); border-bottom: 1px solid var(--negative-line); color: var(--text); font-size: 13px; font-weight: 500; }
         .conn-banner.visible { display: flex; }
-        .conn-banner button { width: auto; margin: 0; padding: 4px 10px; background: rgba(255, 255, 255, 0.15); color: #ffffff; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
-        .conn-toast { display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10000; align-items: center; gap: 12px; padding: 12px 16px; background: #2a1215; color: #f87171; border: 1px solid #4c1d1d; border-radius: 8px; font-size: 14px; }
+        .conn-banner button { width: auto; margin: 0; padding: 4px 10px; background: var(--raised); color: var(--text); border: 1px solid var(--line-strong); border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; }
+        .conn-toast { display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10000; align-items: center; gap: 12px; padding: 12px 16px; background: var(--negative-soft-bg); color: var(--negative); border: 1px solid var(--negative-line); border-radius: 8px; font-size: 14px; }
         .conn-toast.visible { display: flex; }
         .conn-toast button { width: auto; margin: 0; padding: 0; background: none; border: none; color: inherit; cursor: pointer; }
     `;
@@ -44,8 +44,8 @@ function friendlyErrorMessage(rawMessage, action) {
     const networkHints = ['fetch', 'network', 'timeout', 'offline', 'enotfound', 'econnrefused', 'econnreset', 'etimedout'];
     if (!navigator.onLine || msg === '' || networkHints.some((hint) => msg.includes(hint))) {
         return action === 'save'
-            ? "Couldn't save — check your internet connection and try again."
-            : "Couldn't load your data — check your internet connection.";
+            ? "Couldn't save. Check your internet connection and try again."
+            : "Couldn't load your data. Check your internet connection.";
     }
     if (['signed in', 'session', 'jwt'].some((hint) => msg.includes(hint))) {
         return 'Your session expired. Sign out and log back in.';

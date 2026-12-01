@@ -3,47 +3,15 @@
 }
 
 body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #0a0a0c;
-    color: #ffffff;
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
     margin: 0;
     padding: 0;
-    overflow: hidden; 
+    overflow: hidden;
     position: relative;
     width: 100vw;
     height: 100vh;
-}
-
-.glow-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    z-index: -1;
-    pointer-events: none;
-}
-
-.glow-blob {
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    border-radius: 50%;
-    opacity: 0.3;
-    filter: blur(120px);
-}
-
-.color-purple {
-    background-color: #6366f1;
-    top: 0;
-    left: 0;
-}
-
-.color-blue {
-    background-color: #3b82f6;
-    bottom: 0;
-    right: 0;
 }
 
 .wizard-shell {
@@ -61,9 +29,10 @@ body {
 }
 
 .wizard-topbar {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
+    max-width: 480px;
     margin-bottom: 32px;
 }
 
@@ -71,25 +40,22 @@ body {
     justify-self: start;
     font-size: 12px;
     font-weight: 400;
-    color: #a1a1aa;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    color: var(--text-2);
 }
 
 .skip-link {
     background: none;
     border: none;
-    color: #71717a;
+    color: var(--text-3);
     font-size: 13px;
     cursor: pointer;
     padding: 4px 8px;
     width: auto;
-    margin: 0;
-    justify-self: center;
+    margin: 0 -8px 0 0;
 }
 
 .skip-link:hover {
-    color: #e2e8f0;
+    color: var(--text);
 }
 
 .wizard-steps {
@@ -113,7 +79,7 @@ body {
 }
 
 .step-desc {
-    color: #a1a1aa;
+    color: var(--text-2);
     font-size: 15px;
     line-height: 1.5;
     margin: 0 0 28px 0;
@@ -127,17 +93,15 @@ body {
 .field label {
     display: block;
     font-size: 12px;
-    color: #a1a1aa;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    color: var(--text-2);
+    margin-bottom: 8px;
 }
 
 .field-hint {
     text-transform: none;
     letter-spacing: normal;
     font-size: 11px;
-    color: #6b6b73;
+    color: var(--text-3);
 }
 
 .field-row {
@@ -154,10 +118,10 @@ input[type="date"],
 input[type="number"] {
     width: 100%;
     padding: 12px;
-    background-color: #1a1a1e;
-    border: 1px solid #2c2c33;
+    background-color: var(--card);
+    border: 1px solid var(--raised-2);
     border-radius: 8px;
-    color: white;
+    color: var(--text);
     font-size: 15px;
     box-sizing: border-box;
     color-scheme: dark;
@@ -167,7 +131,7 @@ input[type="text"]:focus,
 input[type="date"]:focus,
 input[type="number"]:focus {
     outline: none;
-    border-color: #6366f1;
+    border-color: var(--accent);
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
@@ -176,7 +140,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     border-radius: 4px;
     padding: 2px;
     opacity: 0.85;
-    transition: opacity 0.15s ease;
+    transition: opacity 160ms var(--ease);
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator:hover {
@@ -187,10 +151,10 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     width: 100%;
     padding: 12px;
     padding-right: 36px;
-    background-color: #1a1a1e;
-    border: 1px solid #2c2c33;
+    background-color: var(--card);
+    border: 1px solid var(--raised-2);
     border-radius: 8px;
-    color: white;
+    color: var(--text);
     font-size: 15px;
     font-family: inherit;
     box-sizing: border-box;
@@ -206,7 +170,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .field select:focus {
     outline: none;
-    border-color: #6366f1;
+    border-color: var(--accent);
 }
 
 .slider-input {
@@ -215,9 +179,9 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     width: 100%;
     height: 8px;
     border-radius: 4px;
-    background: #2c2c33;
+    background: var(--raised-2);
     outline: none;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 .slider-input::-webkit-slider-thumb {
@@ -226,13 +190,13 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #6366f1;
+    background: var(--accent);
     cursor: pointer;
-    transition: background .15s ease-in-out;
+    transition: background .15s var(--ease);
 }
 
 .slider-input::-webkit-slider-thumb:hover {
-    background: #4f46e5;
+    background: var(--accent-hover);
 }
 
 .autocomplete-wrapper {
@@ -247,8 +211,8 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     width: 100%;
     max-height: 200px;
     overflow-y: auto;
-    background-color: #1a1a1e;
-    border: 1px solid #2c2c33;
+    background-color: var(--card);
+    border: 1px solid var(--raised-2);
     border-radius: 8px;
     margin: 4px 0 0 0;
     padding: 0;
@@ -261,10 +225,10 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .autocomplete-list li {
     padding: 12px 16px;
     font-size: 14px;
-    color: #d4d4d8;
+    color: var(--text);
     cursor: pointer;
-    border-bottom: 1px solid #232328;
-    transition: background-color 0.15s ease;
+    border-bottom: 1px solid var(--raised);
+    transition: background-color 160ms var(--ease);
 }
 
 .autocomplete-list li:last-child {
@@ -272,8 +236,8 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .autocomplete-list li:hover {
-    background-color: #2c2c33;
-    color: #ffffff;
+    background-color: var(--raised-2);
+    color: var(--text);
 }
 
 .dollar-input {
@@ -285,13 +249,13 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .dollar-sign {
     position: absolute;
     left: 12px;
-    color: #71717a;
+    color: var(--text-3);
     font-size: 15px;
     pointer-events: none;
 }
 
 .dollar-input input {
-    padding-left: 26px;
+    padding-left: 28px;
 }
 
 .dollar-input input::-webkit-outer-spin-button,
@@ -313,10 +277,10 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .preset-card {
     flex: 1;
-    background-color: #1a1a1e;
-    border: 1px solid #2c2c33;
+    background-color: var(--card);
+    border: 1px solid var(--raised-2);
     border-radius: 10px;
-    padding: 14px;
+    padding: 16px;
     text-align: left;
     cursor: pointer;
     display: flex;
@@ -327,27 +291,27 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .preset-card:hover {
-    border-color: #6366f1;
+    border-color: var(--accent);
 }
 
 .preset-card.selected {
-    border-color: #6366f1;
-    background-color: #20202a;
+    border-color: var(--accent);
+    background-color: var(--raised);
 }
 
 .preset-title {
     font-weight: 400;
     font-size: 14px;
-    color: #ffffff;
+    color: var(--text);
 }
 
 .preset-sub {
     font-size: 12px;
-    color: #a1a1aa;
+    color: var(--text-2);
 }
 
 .inline-warning {
-    color: #f87171;
+    color: var(--negative);
     font-size: 13px;
     min-height: 16px;
     margin-top: 8px;
@@ -373,23 +337,23 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .back-btn-wizard {
     background: none;
-    color: #a1a1aa;
-    border: 1px solid #2c2c33;
+    color: var(--text-2);
+    border: 1px solid var(--raised-2);
 }
 
 .back-btn-wizard:hover {
-    color: white;
-    border-color: #3f3f46;
+    color: var(--text);
+    border-color: var(--control-line);
 }
 
 .primary-btn {
-    background-color: #6366f1;
-    color: white;
+    background-color: var(--text);
+    color: var(--bg);
     flex: 1;
 }
 
 .primary-btn:hover {
-    background-color: #4f46e5;
+    background-color: #ffffff;
 }
 
 .primary-btn:disabled {
@@ -401,13 +365,13 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     filter: blur(4px);
     opacity: 0.5;
     pointer-events: none;
-    transition: filter 0.2s ease, opacity 0.2s ease;
+    transition: filter 160ms var(--ease), opacity 160ms var(--ease);
 }
 
 .field input[type="checkbox"] {
     width: 20px;
     height: 20px;
-    accent-color: #6366f1;
+    accent-color: var(--accent);
     cursor: pointer;
 }
 
@@ -416,8 +380,8 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .reality-card {
-    background-color: #1a1a1e;
-    border: 1px solid #2c2c33;
+    background-color: var(--card);
+    border: 1px solid var(--raised-2);
     border-radius: 12px;
     padding: 28px;
     text-align: center;
@@ -427,30 +391,28 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .reality-label {
     display: block;
     font-size: 12px;
-    color: #a1a1aa;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    color: var(--text-2);
     margin-bottom: 8px;
 }
 
 .reality-number {
     display: block;
     font-size: 48px;
-    font-weight: 800;
+    font-weight: 500;
     letter-spacing: -0.02em;
-    color: #4ade80;
+    color: var(--positive);
 }
 
 .reality-caption {
     display: block;
     font-size: 13px;
-    color: #a1a1aa;
-    margin-top: 10px;
+    color: var(--text-2);
+    margin-top: 12px;
 }
 
 .reality-breakdown {
-    background-color: #141417;
-    border: 1px solid #2c2c33;
+    background-color: var(--bg-deep);
+    border: 1px solid var(--raised-2);
     border-radius: 10px;
     padding: 16px 20px;
 }
@@ -459,9 +421,9 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     display: flex;
     justify-content: space-between;
     font-size: 14px;
-    color: #d4d4d8;
+    color: var(--text);
     padding: 8px 0;
-    border-bottom: 1px solid #232328;
+    border-bottom: 1px solid var(--raised);
 }
 
 .breakdown-row:last-child {
@@ -470,13 +432,13 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .breakdown-net {
     font-weight: 500;
-    color: #ffffff;
+    color: var(--text);
 }
 
 .visual-panel {
     flex: 1;
-    background-color: #0e0e11;
-    border-left: 1px solid #1f1f23;
+    background-color: var(--bg-deep);
+    border-left: 1px solid var(--raised);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -493,9 +455,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .visual-title {
     font-size: 13px;
     font-weight: 500;
-    color: #a1a1aa;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    color: var(--text-2);
     margin-bottom: 24px;
 }
 
@@ -517,20 +477,20 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     height: 100%;
     border-radius: 999px;
     overflow: hidden;
-    background-color: #1a1a1e;
+    background-color: var(--card);
 }
 
 .timeline-segment-past {
     height: 100%;
     width: 0%;
-    background-color: #3f3f46;
+    background-color: var(--control-line);
     flex-shrink: 0;
 }
 
 .timeline-segment-remaining {
     height: 100%;
     flex: 1;
-    background-color: #f4f4f5;
+    background-color: var(--text-3);
 }
 
 .today-dot {
@@ -540,10 +500,10 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background-color: #6366f1;
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.22);
+    background-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
     transform: translate(-50%, -50%);
-    transition: left 0.3s ease, opacity 0.3s ease;
+    transition: left 160ms var(--ease), opacity 160ms var(--ease);
 }
 
 .today-label {
@@ -552,12 +512,10 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     left: 0%;
     font-size: 10px;
     font-weight: 500;
-    color: #a5aeff;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    color: var(--accent-ink);
     white-space: nowrap;
     transform: translateX(-50%);
-    transition: left 0.3s ease, opacity 0.3s ease;
+    transition: left 160ms var(--ease), opacity 160ms var(--ease);
 }
 
 .timeline-endpoints {
@@ -566,14 +524,14 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     margin-top: 12px;
     font-size: 11px;
     font-weight: 500;
-    color: #71717a;
+    color: var(--text-3);
     letter-spacing: 0.03em;
 }
 
 #timelineStartLabel {
     position: absolute;
     top: 0;
-    transition: left 0.3s ease, transform 0.3s ease;
+    transition: left 160ms var(--ease), transform 160ms var(--ease);
 }
 
 #timelineEndLabel {
@@ -598,34 +556,38 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     font-size: 24px;
     font-weight: 500;
     letter-spacing: -0.02em;
-    color: #f4f4f5;
+    color: var(--text);
 }
 
 .timeline-stat-label {
     font-size: 10px;
-    color: #71717a;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    color: var(--text-3);
 }
 
 .financial-readout {
     margin-top: 24px;
     padding-top: 24px;
-    border-top: 1px solid #1f1f23;
+    border-top: 1px solid var(--raised);
     width: 100%;
     justify-content: center;
     gap: 48px;
 }
 
-.stat-healthy { color: #4ade80 !important; }
-.stat-warning { color: #f59e0b !important; }
-.stat-danger { color: #f87171 !important; }
+.stat-healthy {
+    color: var(--positive) !important;
+ }
+.stat-warning {
+    color: #f59e0b !important;
+ }
+.stat-danger {
+    color: var(--negative) !important;
+ }
 
 .weight-preview-box {
     display: flex;
     gap: 16px;
-    background-color: #141417;
-    border: 1px solid #2c2c33;
+    background-color: var(--bg-deep);
+    border: 1px solid var(--raised-2);
     border-radius: 10px;
     padding: 16px 20px;
     margin-top: 24px;
@@ -640,15 +602,13 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .weight-preview-label {
     font-size: 12px;
-    color: #a1a1aa;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    color: var(--text-2);
 }
 
 .weight-preview-val {
     font-size: 24px;
     font-weight: 500;
-    color: #ffffff;
+    color: var(--text);
 }
 
 .modal-overlay {
@@ -669,8 +629,8 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .modal-card {
-    background-color: #1a1a1e;
-    border: 1px solid #26262b;
+    background-color: var(--card);
+    border: 1px solid var(--raised);
     border-radius: 12px;
     padding: 24px;
     width: 360px;
@@ -691,14 +651,14 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .congrats-title {
     font-size: 20px;
-    font-weight: 700;
-    color: #4ade80;
+    font-weight: 500;
+    color: var(--positive);
     margin-bottom: 8px;
 }
 
 .congrats-subtitle {
     font-size: 13px;
-    color: #a1a1aa;
+    color: var(--text-2);
     margin-bottom: 0;
 }
 

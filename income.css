@@ -3,47 +3,15 @@
 }
 
 body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #0a0a0c;
-    color: #ffffff;
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
     margin: 0;
     padding: 0;
-    overflow: hidden; 
+    overflow: hidden;
     position: relative;
     width: 100vw;
     height: 100vh;
-}
-
-.glow-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    z-index: -1;
-    pointer-events: none;
-}
-
-.glow-blob {
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    border-radius: 50%;
-    opacity: 0.35;
-    filter: blur(120px);
-}
-
-.color-purple {
-    background-color: #6366f1;
-    top: 0;
-    left: 0;
-}
-
-.color-blue {
-    background-color: #3b82f6;
-    bottom: 0;
-    right: 0;
 }
 
 .top-bar {
@@ -51,7 +19,7 @@ body {
     align-items: center;
     gap: 16px;
     padding: 16px 24px;
-    border-bottom: 1px solid #1f1f23;
+    border-bottom: 1px solid var(--raised);
 }
 
 .hamburger-btn {
@@ -69,21 +37,21 @@ body {
 }
 
 .hamburger-btn:hover {
-    background-color: #1a1a1e;
+    background-color: var(--card);
 }
 
 .hamburger-btn span {
     display: block;
     width: 100%;
     height: 2px;
-    background-color: #ffffff;
+    background-color: var(--text);
     border-radius: 2px;
 }
 
 .app-name {
-    font-weight: 600;
+    font-weight: 500;
     font-size: 15px;
-    color: #e2e8f0;
+    color: var(--text);
 }
 
 .dashboard-content {
@@ -91,7 +59,7 @@ body {
     height: calc(100vh - 69px);
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: #3f3f46 transparent;
+    scrollbar-color: var(--control-line) transparent;
 }
 
 .dashboard-content::-webkit-scrollbar {
@@ -103,12 +71,12 @@ body {
 }
 
 .dashboard-content::-webkit-scrollbar-thumb {
-    background-color: #3f3f46;
+    background-color: var(--control-line);
     border-radius: 999px;
 }
 
 .dashboard-content::-webkit-scrollbar-thumb:hover {
-    background-color: #52525b;
+    background-color: var(--text-faint);
 }
 
 h1 {
@@ -119,7 +87,7 @@ h1 {
 }
 
 .subtitle {
-    color: #a1a1aa;
+    color: var(--text-2);
     font-size: 15px;
     margin: 0 0 32px 0;
     font-weight: 400;
@@ -138,8 +106,8 @@ h1 {
 }
 
 .semester-card {
-    background-color: #1a1a1e;
-    border: 1px solid #26262b;
+    background-color: var(--card);
+    border: 1px solid var(--raised);
     border-radius: 10px;
     padding: 24px;
     max-width: 640px;
@@ -162,7 +130,7 @@ h1 {
 }
 
 .semester-title {
-    font-weight: 600;
+    font-weight: 500;
     font-size: 16px;
 }
 
@@ -170,31 +138,31 @@ h1 {
     display: flex;
     gap: 8px;
     margin-bottom: 24px;
-    border-bottom: 1px solid #26262b;
+    border-bottom: 1px solid var(--raised);
     padding-bottom: 16px;
 }
 
 .tab-btn {
     background-color: transparent;
     border: 1px solid transparent;
-    color: #a1a1aa;
+    color: var(--text-2);
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
-    padding: 6px 12px;
+    padding: 8px 12px;
     border-radius: 6px;
-    transition: all 0.2s ease;
+    transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), opacity 160ms var(--ease);
 }
 
 .tab-btn:hover {
-    color: #e2e8f0;
-    background-color: #1f1f23;
+    color: var(--text);
+    background-color: var(--raised);
 }
 
 .tab-btn.active {
-    background-color: #26262b;
-    border-color: #3f3f46;
-    color: #ffffff;
+    background-color: var(--raised);
+    border-color: var(--control-line);
+    color: var(--text);
 }
 
 .history-content {
@@ -209,8 +177,8 @@ h1 {
 .chart-section {
     width: 320px;
     flex-shrink: 0;
-    background-color: #131316;
-    border: 1px solid #26262b;
+    background-color: var(--bg-deep);
+    border: 1px solid var(--raised);
     border-radius: 8px;
     padding: 16px;
     display: flex;
@@ -222,10 +190,10 @@ h1 {
     overflow-y: auto;
     flex: 1;
     scrollbar-width: thin;
-    scrollbar-color: #3f3f46 transparent;
-    border: 1px solid #26262b;
+    scrollbar-color: var(--control-line) transparent;
+    border: 1px solid var(--raised);
     border-radius: 8px;
-    background-color: #131316;
+    background-color: var(--bg-deep);
 }
 
 .history-table-wrapper::-webkit-scrollbar {
@@ -237,12 +205,12 @@ h1 {
 }
 
 .history-table-wrapper::-webkit-scrollbar-thumb {
-    background-color: #3f3f46;
+    background-color: var(--control-line);
     border-radius: 999px;
 }
 
 .history-table-wrapper::-webkit-scrollbar-thumb:hover {
-    background-color: #52525b;
+    background-color: var(--text-faint);
 }
 
 .recent-table {
@@ -253,24 +221,24 @@ h1 {
 
 .recent-table th {
     text-align: left;
-    color: #a1a1aa;
+    color: var(--text-2);
     font-weight: 500;
     padding: 12px 16px;
-    border-bottom: 1px solid #26262b;
+    border-bottom: 1px solid var(--raised);
     position: sticky;
     top: 0;
-    background-color: #131316;
+    background-color: var(--bg-deep);
     z-index: 1;
 }
 
 .recent-table td {
     padding: 12px 16px;
-    border-bottom: 1px solid #26262b;
-    color: #e2e8f0;
+    border-bottom: 1px solid var(--raised);
+    color: var(--text);
 }
 
 .recent-table tr:hover td {
-    background-color: #1a1a1e;
+    background-color: var(--card);
 }
 
 .recent-table tr:last-child td {
@@ -286,33 +254,33 @@ h1 {
 .delete-purchase-btn {
     background: none;
     border: none;
-    color: #f87171;
+    color: var(--negative);
     font-size: 14px;
     cursor: pointer;
-    padding: 6px;
+    padding: 8px;
     border-radius: 4px;
-    transition: background-color 0.2s;
+    transition: background-color 160ms;
 }
 
 .delete-purchase-btn:hover {
-    background-color: #3f1d1d;
-    color: #fca5a5;
+    background-color: var(--negative-soft-bg);
+    color: var(--negative);
 }
 
 .edit-purchase-btn {
     background: none;
     border: none;
-    color: #a1a1aa;
+    color: var(--text-2);
     font-size: 14px;
     cursor: pointer;
-    padding: 6px;
+    padding: 8px;
     border-radius: 4px;
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color 160ms, color 160ms;
 }
 
 .edit-purchase-btn:hover {
-    background-color: #26262b;
-    color: #e4e4e7;
+    background-color: var(--raised);
+    color: var(--text);
 }
 
 .row-actions {
@@ -322,7 +290,7 @@ h1 {
 }
 
 .empty-recent {
-    color: #a1a1aa;
+    color: var(--text-2);
     font-size: 14px;
     text-align: center;
     padding: 40px 0;
@@ -334,13 +302,13 @@ h1 {
     left: 0;
     width: 260px;
     height: 100vh;
-    background-color: #131316;
-    border-right: 1px solid #26262b;
+    background-color: var(--bg-deep);
+    border-right: 1px solid var(--raised);
     display: flex;
     flex-direction: column;
     padding: 20px;
     transform: translateX(-100%);
-    transition: transform 0.25s ease;
+    transition: transform 0.25s var(--ease);
     z-index: 20;
 }
 
@@ -356,14 +324,14 @@ h1 {
 }
 
 .sidebar-title {
-    font-weight: 700;
+    font-weight: 500;
     font-size: 16px;
 }
 
 .close-btn {
     background: none;
     border: none;
-    color: #a1a1aa;
+    color: var(--text-2);
     font-size: 16px;
     cursor: pointer;
     padding: 4px 8px;
@@ -371,23 +339,23 @@ h1 {
 }
 
 .close-btn:hover {
-    color: white;
-    background-color: #1f1f23;
+    color: var(--text);
+    background-color: var(--raised);
 }
 
 .sidebar-links {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     flex: 1;
 }
 
 .sidebar-link {
     background: none;
     border: none;
-    color: #e2e8f0;
+    color: var(--text);
     text-align: left;
-    padding: 10px 12px;
+    padding: 12px 12px;
     border-radius: 6px;
     font-size: 16px;
     font-weight: 400;
@@ -395,22 +363,22 @@ h1 {
 }
 
 .sidebar-link:hover {
-    background-color: #1f1f23;
+    background-color: var(--raised);
 }
 
 .sign-out-btn {
-    background-color: #2a1215;
-    color: #f87171;
-    border: 1px solid #4c1d1d;
-    padding: 10px 12px;
+    background-color: var(--negative-soft-bg);
+    color: var(--negative);
+    border: 1px solid var(--negative-line);
+    padding: 12px 12px;
     border-radius: 6px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
 }
 
 .sign-out-btn:hover {
-    background-color: #3a1618;
+    background-color: var(--negative-soft-bg);
 }
 
 .sidebar-overlay {
@@ -422,7 +390,7 @@ h1 {
     background-color: rgba(0, 0, 0, 0.5);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.25s var(--ease);
     z-index: 15;
 }
 
@@ -435,9 +403,9 @@ h1 {
     position: fixed;
     bottom: 24px;
     right: 24px;
-    background-color: #1a1a1e;
-    border: 1px solid #3f3f46;
-    color: white;
+    background-color: var(--card);
+    border: 1px solid var(--control-line);
+    color: var(--text);
     padding: 12px 16px;
     border-radius: 8px;
     display: flex;
@@ -445,12 +413,12 @@ h1 {
     gap: 12px;
     transform: translateY(100px);
     opacity: 0;
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transition: transform 160ms var(--ease), opacity 160ms var(--ease);
     z-index: 50;
 }
 
 .undo-toast.visible {
-    transform: translateY(0);
+    transform: scale(0.98);
     opacity: 1;
 }
 
@@ -458,9 +426,9 @@ h1 {
     position: fixed;
     bottom: 24px;
     right: 24px;
-    background-color: #2a1215;
-    border: 1px solid #4c1d1d;
-    color: #f87171;
+    background-color: var(--negative-soft-bg);
+    border: 1px solid var(--negative-line);
+    color: var(--negative);
     padding: 12px 16px;
     border-radius: 8px;
     display: flex;
@@ -470,12 +438,12 @@ h1 {
     transform: translateY(100px);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transition: transform 160ms var(--ease), opacity 160ms var(--ease);
     z-index: 55;
 }
 
 .error-toast.visible {
-    transform: translateY(0);
+    transform: scale(0.98);
     opacity: 1;
     pointer-events: auto;
 }
@@ -483,7 +451,7 @@ h1 {
 .error-toast button {
     background: none;
     border: none;
-    color: #f87171;
+    color: var(--negative);
     cursor: pointer;
     width: auto;
     margin: 0;
@@ -492,20 +460,20 @@ h1 {
 }
 
 #undoBtn {
-    background-color: #3f3f46;
-    color: white;
+    background-color: var(--control-line);
+    color: var(--text);
     border: none;
-    padding: 6px 12px;
+    padding: 8px 12px;
     border-radius: 4px;
     cursor: pointer;
     font-size: 13px;
     font-family: inherit;
     font-weight: 500;
-    transition: background-color 0.2s ease;
+    transition: background-color 160ms var(--ease);
 }
 
 #undoBtn:hover {
-    background-color: #52525b;
+    background-color: var(--text-faint);
 }
 
 .modal-overlay {
@@ -526,8 +494,8 @@ h1 {
 }
 
 .modal-card {
-    background-color: #1a1a1e;
-    border: 1px solid #26262b;
+    background-color: var(--card);
+    border: 1px solid var(--raised);
     border-radius: 12px;
     padding: 24px;
     width: 360px;
@@ -543,14 +511,14 @@ h1 {
 }
 
 .modal-title {
-    font-weight: 700;
+    font-weight: 500;
     font-size: 18px;
 }
 
 .modal-close-btn {
     background: none;
     border: none;
-    color: #a1a1aa;
+    color: var(--text-2);
     font-size: 16px;
     cursor: pointer;
     padding: 4px 8px;
@@ -560,8 +528,8 @@ h1 {
 }
 
 .modal-close-btn:hover {
-    color: white;
-    background-color: #232328;
+    color: var(--text);
+    background-color: var(--raised);
 }
 
 .field {
@@ -581,26 +549,24 @@ h1 {
 .field label {
     display: block;
     font-size: 12px;
-    color: #a1a1aa;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    color: var(--text-2);
+    margin-bottom: 8px;
 }
 
 .field input {
     width: 100%;
     padding: 12px;
-    background-color: #26262b;
-    border: 1px solid #3f3f46;
+    background-color: var(--raised);
+    border: 1px solid var(--control-line);
     border-radius: 6px;
-    color: white;
+    color: var(--text);
     font-size: 14px;
     box-sizing: border-box;
 }
 
 .field input:focus {
     outline: none;
-    border-color: #6366f1;
+    border-color: var(--accent);
 }
 
 .field input[type="date"] {
@@ -613,7 +579,7 @@ h1 {
     border-radius: 4px;
     padding: 2px;
     opacity: 0.85;
-    transition: opacity 0.15s ease;
+    transition: opacity 160ms var(--ease);
 }
 
 .field input[type="date"]::-webkit-calendar-picker-indicator:hover {
@@ -624,10 +590,10 @@ h1 {
     width: 100%;
     padding: 12px;
     padding-right: 36px;
-    background-color: #26262b;
-    border: 1px solid #3f3f46;
+    background-color: var(--raised);
+    border: 1px solid var(--control-line);
     border-radius: 6px;
-    color: white;
+    color: var(--text);
     font-size: 14px;
     font-family: inherit;
     box-sizing: border-box;
@@ -642,13 +608,13 @@ h1 {
 
 .field select:focus {
     outline: none;
-    border-color: #6366f1;
+    border-color: var(--accent);
 }
 
 .field-checkbox {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 16px;
     text-align: left;
 }
@@ -656,17 +622,15 @@ h1 {
 .field-checkbox input[type="checkbox"] {
     width: 16px;
     height: 16px;
-    accent-color: #6366f1;
+    accent-color: var(--accent);
     cursor: pointer;
     margin: 0;
 }
 
 .field-checkbox label {
     margin-bottom: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     font-size: 12px;
-    color: #a1a1aa;
+    color: var(--text-2);
     cursor: pointer;
     user-select: none;
 }
@@ -679,13 +643,13 @@ h1 {
     max-height: 84px;
     overflow-y: auto;
     overflow-x: hidden;
-    padding-top: 6px;
+    padding-top: 8px;
 }
 
 .tag-btn {
-    background-color: #26262b;
-    border: 1px solid #3f3f46;
-    color: #a1a1aa;
+    background-color: var(--raised);
+    border: 1px solid var(--control-line);
+    color: var(--text-2);
     padding: 8px 12px;
     border-radius: 6px;
     cursor: pointer;
@@ -694,18 +658,18 @@ h1 {
     font-weight: 500;
     width: auto;
     margin: 0;
-    transition: all 0.2s ease;
+    transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), opacity 160ms var(--ease);
 }
 
 .tag-btn:hover {
-    border-color: #6366f1;
-    color: white;
+    border-color: var(--accent);
+    color: var(--text);
 }
 
 .tag-btn.selected {
-    background-color: #6366f1;
-    border-color: #6366f1;
-    color: white;
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
 }
 
 .tag-btn-wrap {
@@ -715,27 +679,27 @@ h1 {
 
 .tag-add-btn {
     border-style: dashed;
-    color: #71717a;
+    color: var(--text-3);
 }
 
 .tag-add-btn:hover {
-    border-color: #6366f1;
-    color: white;
+    border-color: var(--accent);
+    color: var(--text);
 }
 
 .tag-add-wrap {
     align-items: center;
-    gap: 6px;
+    gap: 8px;
 }
 
 .tag-add-input {
-    background-color: #26262b;
-    border: 1px solid #6366f1;
-    color: white;
+    background-color: var(--raised);
+    border: 1px solid var(--accent);
+    color: var(--text);
     font-size: 13px;
     font-family: inherit;
     border-radius: 6px;
-    padding: 7px 10px;
+    padding: 8px 12px;
     width: 130px;
 }
 
@@ -744,21 +708,21 @@ h1 {
 }
 
 .tag-add-confirm {
-    background-color: #6366f1;
-    color: white;
+    background-color: var(--accent);
+    color: var(--on-accent);
     border: none;
     border-radius: 6px;
     width: 30px;
     height: 30px;
     cursor: pointer;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 500;
     margin: 0;
     padding: 0;
 }
 
 .tag-add-confirm:hover {
-    background-color: #4f46e5;
+    background-color: var(--accent-hover);
 }
 
 .tag-delete-x {
@@ -768,27 +732,27 @@ h1 {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background-color: #3f3f46;
-    color: #e2e8f0;
-    font-size: 9px;
+    background-color: var(--control-line);
+    color: var(--text);
+    font-size: 11px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    border: 1px solid #1a1a1e;
+    border: 1px solid var(--card);
     line-height: 1;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 160ms var(--ease), color 160ms var(--ease);
 }
 
 .tag-delete-x:hover {
-    background-color: #f87171;
-    color: white;
+    background-color: var(--negative);
+    color: var(--text);
 }
 
 .category-limit-note {
     font-size: 11px;
-    color: #71717a;
-    margin: 6px 0 0 0;
+    color: var(--text-3);
+    margin: 8px 0 0 0;
 }
 
 .dollar-input {
@@ -800,13 +764,13 @@ h1 {
 .dollar-sign {
     position: absolute;
     left: 12px;
-    color: #71717a;
+    color: var(--text-3);
     font-size: 14px;
     pointer-events: none;
 }
 
 .dollar-input input {
-    padding-left: 26px;
+    padding-left: 28px;
 }
 
 .dollar-input input::-webkit-outer-spin-button,
@@ -821,7 +785,7 @@ h1 {
 }
 
 .inline-warning {
-    color: #f87171;
+    color: var(--negative);
     font-size: 13px;
     min-height: 16px;
     margin-top: 4px;
@@ -829,51 +793,48 @@ h1 {
 }
 
 .modal-submit-btn {
-    background-color: #6366f1;
-    color: white;
+    background-color: var(--text);
+    color: var(--bg);
     border: none;
     padding: 12px;
     border-radius: 8px;
-    font-weight: 600;
+    font-weight: 500;
     font-size: 14px;
     cursor: pointer;
     width: 100%;
 }
 
 .modal-submit-btn:hover {
-    background-color: #4f46e5;
+    background-color: #ffffff;
 }
 
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 .log-income-btn {
-    background-color: #f8f9fa;
-    color: #0a0a0c;
-    font-family: "Inter", sans-serif;
+    background-color: var(--text);
+    color: var(--bg);
+    font-family: var(--font);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     border: 1px solid transparent;
     border-radius: 8px;
-    padding: 10px 16px;
+    padding: 12px 16px;
     cursor: pointer;
     width: auto;
     margin: 0;
-    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: background-color 160ms var(--ease), transform 160ms var(--ease);
 }
 
 .log-income-btn:hover {
-    background-color: #e2e8f0;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    background-color: #ffffff;
 }
 
 .log-income-btn:active {
-    transform: translateY(0);
+    transform: scale(0.98);
 }
 
 .daily-pie-container {
@@ -892,7 +853,7 @@ h1 {
 }
 
 .pie-slice {
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition: opacity 160ms var(--ease), transform 160ms var(--ease);
     transform-origin: 0 0;
 }
 
@@ -906,29 +867,29 @@ h1 {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background-color: #26262b;
+    background-color: var(--raised);
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     font-size: 14px;
-    color: #a1a1aa;
+    color: var(--text-2);
     padding: 20px;
 }
 
 .pie-legend {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
 }
 
 .legend-item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     font-size: 13px;
     font-weight: 500;
-    color: #e2e8f0;
+    color: var(--text);
 }
 
 .legend-color {
@@ -939,9 +900,9 @@ h1 {
 
 .global-tooltip {
     position: fixed;
-    background: #1a1a1e;
-    border: 1px solid #3f3f46;
-    color: white;
+    background: var(--card);
+    border: 1px solid var(--control-line);
+    color: var(--text);
     padding: 8px 12px;
     border-radius: 6px;
     font-size: 12px;
@@ -957,26 +918,26 @@ h1 {
 
 .steady-income-toggle {
     background: none;
-    border: 1px dashed #3f3f46;
-    color: #a1a1aa;
+    border: 1px dashed var(--control-line);
+    color: var(--text-2);
     font-size: 13px;
     font-weight: 500;
-    padding: 10px 12px;
+    padding: 12px 12px;
     border-radius: 8px;
     cursor: pointer;
     width: 100%;
     margin-top: 4px;
     text-align: center;
-    transition: all 0.2s ease;
+    transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), opacity 160ms var(--ease);
 }
 
 .steady-income-toggle:hover {
-    border-color: #6366f1;
-    color: white;
+    border-color: var(--accent);
+    color: var(--text);
 }
 
 .steady-income-section {
-    border-top: 1px solid #26262b;
+    border-top: 1px solid var(--raised);
     padding-top: 16px;
     margin-top: 16px;
 }
@@ -985,7 +946,7 @@ h1 {
     max-height: 600px;
     opacity: 1;
     overflow: hidden;
-    transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.35s ease, padding-top 0.35s ease, border-top-color 0.35s ease;
+    transition: max-height 0.35s var(--ease), opacity 0.25s var(--ease), margin-top 0.35s var(--ease), padding-top 0.35s var(--ease), border-top-color 0.35s var(--ease);
 }
 
 .collapsible-section.collapsed {
@@ -1017,17 +978,17 @@ h1 {
 
 .steady-income-desc {
     font-size: 12px;
-    color: #a1a1aa;
+    color: var(--text-2);
     line-height: 1.5;
 }
 
 .remove-second-goal-btn {
     background: none;
     border: none;
-    color: #f87171;
+    color: var(--negative);
     font-size: 12px;
     cursor: pointer;
-    padding: 4px 6px;
+    padding: 4px 8px;
     width: auto;
     margin: 0;
 }
@@ -1049,14 +1010,14 @@ h1 {
 
 .congrats-title {
     font-size: 20px;
-    font-weight: 700;
-    color: #4ade80;
+    font-weight: 500;
+    color: var(--positive);
     margin-bottom: 8px;
 }
 
 .congrats-subtitle {
     font-size: 13px;
-    color: #a1a1aa;
+    color: var(--text-2);
     margin-bottom: 20px;
 }
 
@@ -1068,25 +1029,23 @@ h1 {
 
 .congrats-limit-box {
     flex: 1;
-    background-color: #131316;
-    border: 1px solid #26262b;
+    background-color: var(--bg-deep);
+    border: 1px solid var(--raised);
     border-radius: 8px;
-    padding: 14px 8px;
+    padding: 16px 8px;
 }
 
 .congrats-limit-value {
     font-size: 22px;
-    font-weight: 700;
-    color: #4ade80;
+    font-weight: 500;
+    color: var(--positive);
     display: block;
     margin-bottom: 4px;
 }
 
 .congrats-limit-label {
     font-size: 11px;
-    color: #a1a1aa;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    color: var(--text-2);
 }
 
 .confetti-container {
@@ -1157,19 +1116,17 @@ h1 {
 
 .filter-field label {
     font-size: 11px;
-    color: #a1a1aa;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    color: var(--text-2);
 }
 
 .filter-field select,
 .filter-field input[type="date"],
 .filter-field input[type="text"] {
-    padding: 8px 10px;
-    background-color: #26262b;
-    border: 1px solid #3f3f46;
+    padding: 8px 12px;
+    background-color: var(--raised);
+    border: 1px solid var(--control-line);
     border-radius: 6px;
-    color: white;
+    color: var(--text);
     font-size: 13px;
     font-family: inherit;
     box-sizing: border-box;
@@ -1177,7 +1134,7 @@ h1 {
 }
 
 .filter-field select {
-    padding-right: 30px;
+    padding-right: 32px;
     min-width: 140px;
     -webkit-appearance: none;
     appearance: none;
@@ -1192,7 +1149,7 @@ h1 {
 .filter-field input[type="date"]:focus,
 .filter-field input[type="text"]:focus {
     outline: none;
-    border-color: #6366f1;
+    border-color: var(--accent);
 }
 
 .filter-field input[type="date"]::-webkit-calendar-picker-indicator {
@@ -1203,8 +1160,8 @@ h1 {
 
 .filter-clear-btn {
     background: none;
-    border: 1px solid #3f3f46;
-    color: #a1a1aa;
+    border: 1px solid var(--control-line);
+    color: var(--text-2);
     border-radius: 6px;
     padding: 8px 12px;
     font-size: 13px;
@@ -1214,6 +1171,6 @@ h1 {
 }
 
 .filter-clear-btn:hover {
-    color: white;
-    border-color: #6366f1;
+    color: var(--text);
+    border-color: var(--accent);
 }

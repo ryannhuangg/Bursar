@@ -7,7 +7,7 @@ const DEFAULT_CATEGORIES = [
 const NEW_TAG_PALETTE = ['#0ea5e9', '#eab308', '#ec4899', '#10b981', '#f97316', '#8b5cf6', '#14b8a6', '#ef4444'];
 const SPECIAL_TAG_COLORS = {
     'Debt Payment': '#ef4444',
-    'Goal Purchase': '#6366f1',
+    'Goal Purchase': '#e0a84e',
     'Subscription': '#14b8a6'
 };
 
@@ -184,7 +184,7 @@ function pieSvg(slices, total, stroke) {
         angle += share;
         return `<path d="M 0 0 L ${from} A 1 1 0 ${share > 0.5 ? 1 : 0} 1 ${point(angle)} Z" stroke="${stroke}" stroke-width="0.015" ${attrs}></path>`;
     }).join('');
-    return `<svg viewBox="-1 -1 2 2" class="daily-pie-chart"><circle r="1" cx="0" cy="0" fill="#26262b"></circle>${shapes}</svg>`;
+    return `<svg viewBox="-1 -1 2 2" class="daily-pie-chart"><circle r="1" cx="0" cy="0" fill="#232325"></circle>${shapes}</svg>`;
 }
 
 function showUndoToast(message, action) {
@@ -344,6 +344,7 @@ async function runSubscriptionPayments() {
     const purchases = await loadPurchases();
     let count = 0;
     let total = 0;
+    let advanced = false;
     const names = [];
 
     subscriptions.forEach((sub) => {
@@ -354,6 +355,11 @@ async function runSubscriptionPayments() {
         let charged = 0;
 
         while (nextBilling <= today) {
+            // Skip charges already logged by a run whose marker save failed.
+            if (purchases.some((p) => p.subscriptionId === sub.id && p.date === nextBilling)) {
+                nextBilling = addSubscriptionInterval(nextBilling, sub.frequency, dayOfMonth);
+                continue;
+            }
             purchases.push({
                 id: newId(),
                 amount: sub.amount,
@@ -371,13 +377,12 @@ async function runSubscriptionPayments() {
 
         if (charged) names.push(sub.name);
         count += charged;
+        if (sub.nextBillingDate !== nextBilling) advanced = true;
         sub.nextBillingDate = nextBilling;
     });
 
-    if (count) {
-        await savePurchases(purchases);
-        await saveSubscriptions(subscriptions);
-    }
+    if (count && !(await savePurchases(purchases))) return { count: 0, total: 0, names: [] };
+    if (advanced) await saveSubscriptions(subscriptions);
     return { count, total, names };
 }
 
@@ -536,8 +541,8 @@ function setupPurchaseUI({ refresh, onLogged = () => {} }) {
     async function openModal(purchase = null) {
         editingId = purchase?.id ?? null;
         purchaseError.innerText = '';
-        titleText.innerText = purchase ? 'Edit Purchase' : 'Log a Purchase';
-        submitBtn.innerText = purchase ? 'Save Changes' : 'Log Purchase';
+        titleText.innerText = purchase ? 'Edit purchase' : 'Log a purchase';
+        submitBtn.innerText = purchase ? 'Save changes' : 'Log purchase';
         amountInput.value = purchase ? purchase.amount : '';
         descriptionInput.value = purchase ? purchase.description : '';
         dateInput.value = purchase ? purchase.date : todayISO();
@@ -611,7 +616,7 @@ function setupPurchaseUI({ refresh, onLogged = () => {} }) {
         const saved = await saveSubscriptions(subscriptions);
 
         saveSubscriptionBtn.disabled = false;
-        saveSubscriptionBtn.innerText = 'Add Subscription';
+        saveSubscriptionBtn.innerText = 'Add subscription';
         if (!saved) return;
 
         await processSubscriptionPayments();
@@ -672,7 +677,7 @@ function setupPurchaseUI({ refresh, onLogged = () => {} }) {
         const saved = await savePurchases(purchases);
         submitBtn.disabled = false;
         if (!saved) {
-            submitBtn.innerText = id ? 'Save Changes' : 'Log Purchase';
+            submitBtn.innerText = id ? 'Save changes' : 'Log purchase';
             return;
         }
 
@@ -722,7 +727,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <div class="modal-overlay" id="purchaseModalOverlay">
         <div class="modal-card">
             <div class="modal-header">
-                <span class="modal-title" id="purchaseModalTitleText">Log a Purchase</span>
+                <span class="modal-title" id="purchaseModalTitleText">Log a purchase</span>
                 <button class="modal-close-btn" id="closePurchaseModalBtn">✕</button>
             </div>
 
@@ -751,9 +756,9 @@ document.body.insertAdjacentHTML('beforeend', `
                 </div>
 
                 <div class="field" id="fundSourceField">
-                    <label>Fund This With</label>
+                    <label>Fund this with</label>
                     <div class="tag-group" id="fundSourceGroup">
-                        <button type="button" class="tag-btn selected" data-source="daily">Daily Budget</button>
+                        <button type="button" class="tag-btn selected" data-source="daily">Daily budget</button>
                         <button type="button" class="tag-btn" data-source="surplus">Surplus</button>
                     </div>
                     <p class="category-limit-note" id="fundSourceNote"></p>
@@ -765,7 +770,7 @@ document.body.insertAdjacentHTML('beforeend', `
                 </div>
 
                 <div class="field" id="reimbursementField" style="display: none;">
-                    <label for="purchaseReimbursement">Expected Reimbursement</label>
+                    <label for="purchaseReimbursement">Expected reimbursement</label>
                     <div class="dollar-input">
                         <span class="dollar-sign">$</span>
                         <input type="number" id="purchaseReimbursement" min="0" step="0.01" placeholder="0.00">
@@ -774,7 +779,7 @@ document.body.insertAdjacentHTML('beforeend', `
 
                 <p class="inline-warning" id="purchaseError"></p>
 
-                <button class="modal-submit-btn" id="submitPurchaseBtn">Log Purchase</button>
+                <button class="modal-submit-btn" id="submitPurchaseBtn">Log purchase</button>
             </div>
 
             <button class="steady-income-toggle" id="subscriptionToggleBtn" type="button">+ Set up a subscription</button>
@@ -787,7 +792,7 @@ document.body.insertAdjacentHTML('beforeend', `
                 <div id="subscriptionListContainer"></div>
 
                 <div class="field">
-                    <label for="subscriptionName">Subscription Name</label>
+                    <label for="subscriptionName">Subscription name</label>
                     <input type="text" id="subscriptionName" placeholder="Spotify, gym membership...">
                 </div>
 
@@ -809,13 +814,13 @@ document.body.insertAdjacentHTML('beforeend', `
                 </div>
 
                 <div class="field">
-                    <label for="subscriptionStartDate">First Billing Date <span class="field-hint">(next one auto-charges on schedule)</span></label>
+                    <label for="subscriptionStartDate">First billing date <span class="field-hint">(next one auto-charges on schedule)</span></label>
                     <input type="date" id="subscriptionStartDate">
                 </div>
 
                 <p class="inline-warning" id="subscriptionError"></p>
 
-                <button class="modal-submit-btn" id="saveSubscriptionBtn">Add Subscription</button>
+                <button class="modal-submit-btn" id="saveSubscriptionBtn">Add subscription</button>
             </div>
         </div>
     </div>

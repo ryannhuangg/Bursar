@@ -3,19 +3,17 @@
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Settings - Bursar</title>
+    <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="settings.css">
     <script src="connection.js"></script>
 </head>
 <body>
-    <div class="glow-container">
-        <div class="glow-blob color-purple"></div>
-        <div class="glow-blob color-blue"></div>
-    </div>
+
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -27,14 +25,14 @@
 
         <div class="sidebar-links">
             <button class="sidebar-link" onclick="window.electronAPI.changePage('dashboard.html')">Dashboard</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('setup.html')">Financial Setup</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('loan.html')">Loans &amp; Tuition</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('history.html')">Expense History</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('income.html')">Income History</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('setup.html')">Financial setup</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('loan.html')">Loans &amp; tuition</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('history.html')">Expense history</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('income.html')">Income history</button>
             <button class="sidebar-link" onclick="window.electronAPI.changePage('settings.html')">Settings</button>
         </div>
 
-        <button class="sign-out-btn" id="signOutBtn">Sign Out</button>
+        <button class="sign-out-btn" id="signOutBtn">Sign out</button>
     </nav>
 
     <header class="top-bar">
@@ -48,22 +46,22 @@
 
     <main class="dashboard-content settings-content">
         <h1>Settings</h1>
-        <p class="subtitle">Manage your account and preferences.</p>
+        <p class="subtitle">Account, currency and data</p>
 
         <div class="settings-grid">
 
             <div class="settings-section-title">Account</div>
 
             <section class="settings-card">
-                <span class="settings-card-title">Email Address</span>
+                <span class="settings-card-title">Email address</span>
                 <p class="settings-card-desc">Currently signed in as <strong id="currentEmailLabel">—</strong></p>
 
                 <div class="field">
-                    <label for="newEmail">New Email Address</label>
+                    <label for="newEmail">New email address</label>
                     <input type="email" id="newEmail" placeholder="name@school.edu">
                 </div>
 
-                <button class="settings-save-btn" id="saveEmailBtn">Update Email</button>
+                <button class="settings-save-btn" id="saveEmailBtn">Update email</button>
                 <p class="settings-status" id="emailStatus"></p>
             </section>
 
@@ -72,7 +70,7 @@
                 <p class="settings-card-desc">Choose a new password for your account.</p>
 
                 <div class="field">
-                    <label for="newPassword">New Password</label>
+                    <label for="newPassword">New password</label>
                     <div class="password-wrapper">
                         <input type="password" id="newPassword" placeholder="••••••••">
                         <button type="button" class="toggle-password" data-target="newPassword">Show</button>
@@ -80,19 +78,19 @@
                 </div>
 
                 <div class="field">
-                    <label for="confirmPassword">Confirm New Password</label>
+                    <label for="confirmPassword">Confirm new password</label>
                     <div class="password-wrapper">
                         <input type="password" id="confirmPassword" placeholder="••••••••">
                         <button type="button" class="toggle-password" data-target="confirmPassword">Show</button>
                     </div>
                 </div>
 
-                <button class="settings-save-btn" id="savePasswordBtn">Update Password</button>
+                <button class="settings-save-btn" id="savePasswordBtn">Update password</button>
                 <p class="settings-status" id="passwordStatus"></p>
             </section>
 
             <section class="settings-card">
-                <span class="settings-card-title">Google Account</span>
+                <span class="settings-card-title">Google account</span>
                 <p class="settings-card-desc" id="googleStatusDesc">Checking connection status...</p>
 
                 <div class="google-status-row" id="googleStatusRow" style="display: none;">
@@ -119,19 +117,19 @@
                 <p class="settings-card-desc">Choose the currency shown across the app.</p>
 
                 <div class="field">
-                    <label for="currencySelect">Display Currency</label>
+                    <label for="currencySelect">Display currency</label>
                     <select id="currencySelect">
                         <option value="USD">USD — US Dollar ($)</option>
-                        <option value="EUR">EUR — Euro (€)</option>
-                        <option value="GBP">GBP — British Pound (£)</option>
+                        <option value="EUR">EUR — euro (€)</option>
+                        <option value="GBP">GBP — british pound (£)</option>
                         <option value="CAD">CAD — Canadian Dollar ($)</option>
                         <option value="AUD">AUD — Australian Dollar ($)</option>
-                        <option value="JPY">JPY — Japanese Yen (¥)</option>
-                        <option value="INR">INR — Indian Rupee (₹)</option>
+                        <option value="JPY">JPY — japanese yen (¥)</option>
+                        <option value="INR">INR — indian rupee (₹)</option>
                     </select>
                 </div>
 
-                <button class="settings-save-btn" id="saveCurrencyBtn">Save Currency</button>
+                <button class="settings-save-btn" id="saveCurrencyBtn">Save currency</button>
                 <p class="settings-status" id="currencyStatus"></p>
             </section>
 
@@ -140,7 +138,7 @@
                 <p class="settings-card-desc">Mute the payment fanfare and confirmation sounds across the app.</p>
 
                 <label class="toggle-row" for="muteSoundsToggle">
-                    <span class="toggle-row-label">Mute All Sounds</span>
+                    <span class="toggle-row-label">Mute all sounds</span>
                     <span class="toggle-switch">
                         <input type="checkbox" id="muteSoundsToggle">
                         <span class="toggle-slider"></span>
@@ -151,7 +149,7 @@
             </section>
 
             <section class="settings-card">
-                <span class="settings-card-title">Fixed Budget</span>
+                <span class="settings-card-title">Fixed budget</span>
                 <p class="settings-card-desc">Turn this off to just track spending, with no daily limit, surplus, or purchase goals.</p>
 
                 <label class="toggle-row" for="noBudgetToggle">
@@ -166,30 +164,30 @@
             </section>
 
             <section class="settings-card">
-                <span class="settings-card-title">Export Data</span>
+                <span class="settings-card-title">Export data</span>
                 <p class="settings-card-desc">Download all your purchases and income as one CSV file.</p>
                 <button class="settings-save-btn" id="exportCsvBtn">Export CSV</button>
                 <p class="settings-status" id="exportStatus"></p>
             </section>
 
             <section class="settings-card danger-card">
-                <span class="settings-card-title">Danger Zone</span>
+                <span class="settings-card-title">Danger zone</span>
                 <p class="settings-card-desc">These actions are permanent and can't be undone.</p>
 
                 <div class="danger-row">
                     <div class="danger-row-info">
-                        <span class="danger-row-title">Wipe All Data</span>
+                        <span class="danger-row-title">Wipe all data</span>
                         <span class="danger-row-desc">Deletes your budget, purchases, income, and loans. Your login stays active.</span>
                     </div>
-                    <button class="danger-btn" id="wipeDataBtn">Wipe Data</button>
+                    <button class="danger-btn" id="wipeDataBtn">Wipe data</button>
                 </div>
 
                 <div class="danger-row">
                     <div class="danger-row-info">
-                        <span class="danger-row-title">Delete Account</span>
+                        <span class="danger-row-title">Delete account</span>
                         <span class="danger-row-desc">Wipes all your data and signs you out everywhere.</span>
                     </div>
-                    <button class="danger-btn" id="deleteAccountBtn">Delete Account</button>
+                    <button class="danger-btn" id="deleteAccountBtn">Delete account</button>
                 </div>
             </section>
 
@@ -248,7 +246,7 @@
         });
 
         function setStatus(el, message, isError) {
-            el.style.color = isError ? '#f87171' : '#4ade80';
+            el.style.color = isError ? 'var(--negative)' : 'var(--positive)';
             el.innerText = message;
         }
 
@@ -528,7 +526,7 @@
                     closeConfirmModal();
                     alert('All your data has been wiped.');
                 } else {
-                    confirmModalError.style.color = '#f87171';
+                    confirmModalError.style.color = 'var(--negative)';
                     confirmModalError.innerText = response.error;
                 }
             } else if (pendingAction === 'delete') {
@@ -537,7 +535,7 @@
                     closeConfirmModal();
                     window.electronAPI.changePage('index.html');
                 } else {
-                    confirmModalError.style.color = '#f87171';
+                    confirmModalError.style.color = 'var(--negative)';
                     confirmModalError.innerText = response.error;
                 }
             }

@@ -3,19 +3,17 @@
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expense History - Bursar</title>
+    <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="history.css">
     <script src="connection.js"></script>
     <script src="currency.js"></script>
 </head>
 <body>
-    <div class="glow-container">
-        <div class="glow-blob color-purple"></div>
-        <div class="glow-blob color-blue"></div>
-    </div>
+
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -27,14 +25,14 @@
 
         <div class="sidebar-links">
             <button class="sidebar-link" onclick="window.electronAPI.changePage('dashboard.html')">Dashboard</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('setup.html')">Financial Setup</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('loan.html')">Loans &amp; Tuition</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('history.html')" style="background-color: #1f1f23;">Expense History</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('income.html')">Income History</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('setup.html')">Financial setup</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('loan.html')">Loans &amp; tuition</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('history.html')" style="background-color: var(--raised);">Expense history</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('income.html')">Income history</button>
             <button class="sidebar-link" onclick="window.electronAPI.changePage('settings.html')">Settings</button>
         </div>
 
-        <button class="sign-out-btn" id="signOutBtn">Sign Out</button>
+        <button class="sign-out-btn" id="signOutBtn">Sign out</button>
     </nav>
 
     <header class="top-bar">
@@ -47,16 +45,16 @@
     </header>
 
     <main class="dashboard-content">
-        <h1>Expense History</h1>
-        <p class="subtitle">Review your past purchases, categories, and reimbursements.</p>
+        <h1>Expense history</h1>
+        <p class="subtitle">Your purchases, categories and reimbursements</p>
 
         <div class="cards-layout" style="height: calc(100% - 80px);">
             <section class="semester-card history-card">
                 <div class="semester-header" style="margin-bottom: 12px;">
-                    <span class="semester-title">All Transactions</span>
+                    <span class="semester-title">All transactions</span>
                     <div class="header-actions">
-                        <button class="afford-check-btn" id="affordCheckBtn">Can I Afford This?</button>
-                        <button class="log-purchase-btn" id="logPurchaseBtn">+ Log Purchase</button>
+                        <button class="afford-check-btn" id="affordCheckBtn">Can I afford this?</button>
+                        <button class="log-purchase-btn" id="logPurchaseBtn">Log purchase</button>
                     </div>
                 </div>
                 
@@ -64,7 +62,7 @@
                     <button class="tab-btn active" id="tab-monthly" onclick="setTab('monthly')">Monthly</button>
                     <button class="tab-btn" id="tab-weekly" onclick="setTab('weekly')">Weekly</button>
                     <button class="tab-btn" id="tab-daily" onclick="setTab('daily')">Daily</button>
-                    <button class="tab-btn" id="tab-all" onclick="setTab('all')">All-Time</button>
+                    <button class="tab-btn" id="tab-all" onclick="setTab('all')">All time</button>
                     <div class="filter-bar">
                         <div class="filter-field">
                             <label for="filterCategory">Category</label>
@@ -119,7 +117,7 @@
     <div class="modal-overlay" id="affordModalOverlay">
         <div class="modal-card">
             <div class="modal-header">
-                <span class="modal-title">Can I Afford This?</span>
+                <span class="modal-title">Can I afford this?</span>
                 <button class="modal-close-btn" id="closeAffordModalBtn">✕</button>
             </div>
             <p class="steady-income-desc" style="margin: -8px 0 16px 0;">Have a party or last-minute plans? Check if you can afford it and see exactly how it'll affect your budget before you spend.</p>
@@ -133,7 +131,7 @@
             </div>
 
             <div class="field">
-                <label for="affordDescription">What's it for? <span style="color: #71717a; text-transform: none; letter-spacing: normal;">(optional)</span></label>
+                <label for="affordDescription">What's it for? <span style="color: var(--text-3);">(optional)</span></label>
                 <input type="text" id="affordDescription" placeholder="Concert tickets, new shoes...">
             </div>
 
@@ -256,7 +254,7 @@
             }
 
             const slices = entries.map(([tag, amount]) => ({ amount, color: colorFor(tag), desc: `${tag} Total`, tag }));
-            $('pieChartContainer').innerHTML = pieSvg(slices, total, '#131316');
+            $('pieChartContainer').innerHTML = pieSvg(slices, total, '#19191b');
             $('pieLegendContainer').innerHTML = legendHtml(entries.map(([tag]) => tag), colorFor);
         }
 
@@ -270,14 +268,14 @@
 
             tbody.innerHTML = purchases.map((p) => {
                 let costDisplay = formatCurrency(p.amount);
-                let statusDisplay = `<span style="color: #a1a1aa;">Settled</span>`;
+                let statusDisplay = `<span style="color: var(--text-2);">Settled</span>`;
 
                 if (p.reimbursement) {
                     if (p.reimbursementSettled) {
-                        statusDisplay = `<span style="color: #4ade80;">Reimbursed (${formatCurrency(p.reimbursement)})</span>`;
-                        costDisplay = `<span style="text-decoration: line-through; color: #a1a1aa; margin-right: 6px;">${formatCurrency(p.amount)}</span> ${formatCurrency(netAmount(p))}`;
+                        statusDisplay = `<span style="color: var(--positive);">Reimbursed (${formatCurrency(p.reimbursement)})</span>`;
+                        costDisplay = `<span style="text-decoration: line-through; color: var(--text-2); margin-right: 6px;">${formatCurrency(p.amount)}</span> ${formatCurrency(netAmount(p))}`;
                     } else {
-                        statusDisplay = `<span style="color: #f59e0b;">${formatCurrency(p.reimbursement)} Pending</span>
+                        statusDisplay = `<span style="color: var(--accent);">${formatCurrency(p.reimbursement)} Pending</span>
                             <input type="checkbox" class="settle-reimbursement-chk" data-id="${p.id}" style="margin-left: 6px; cursor: pointer; vertical-align: middle;" title="Mark as received">`;
                     }
                 } else if (isSurplusFunded(p)) {
@@ -361,28 +359,28 @@
 
             const stats = await getFinancialStats();
             if (!stats && failedLoads.size) {
-                showAffordVerdict('#f59e0b', 'Cannot Calculate', "Couldn't load your data. Check your connection and try again.");
+                showAffordVerdict('var(--accent)', "Can't check right now", "Couldn't load your data. Check your connection and try again.");
                 return;
             }
 
             if (!stats || stats.isBreak) {
-                showAffordVerdict('#f59e0b', 'Cannot Calculate', 'You are not currently in an active semester.');
+                showAffordVerdict('var(--accent)', "Can't check right now", 'You are not currently in an active semester.');
                 return;
             }
 
             if (stats.data.noFixedBudget) {
-                showAffordVerdict('#4ade80', 'Yes', `You don't have a fixed budget set, so there are no limits stopping you. Logging this will simply increase your total tracked spending by ${formatWhole(amount)}.`);
+                showAffordVerdict('var(--positive)', 'Yes', `You don't have a fixed budget set, so there are no limits stopping you. Logging this will simply increase your total tracked spending by ${formatWhole(amount)}.`);
                 return;
             }
 
             const surplus = stats.surplusDeficit;
 
             if (surplus >= amount) {
-                showAffordVerdict('#4ade80', 'Yes, you can!', `This costs ${getCurrencySymbol()}${amount.toFixed(2)}, and you have ${formatWhole(surplus)} in surplus. Buying this will leave you with a surplus of ${formatWhole(surplus - amount)}.`);
+                showAffordVerdict('var(--positive)', 'Yes, you can', `This costs ${getCurrencySymbol()}${amount.toFixed(2)}, and you have ${formatWhole(surplus)} in surplus. Buying this will leave you with a surplus of ${formatWhole(surplus - amount)}.`);
             } else if (surplus > 0) {
-                showAffordVerdict('#f59e0b', 'Not fully with surplus.', `You only have ${formatWhole(surplus)} in surplus. This will put you in a deficit of ${formatWhole(amount - surplus)}.`);
+                showAffordVerdict('var(--accent)', 'Not fully covered by surplus', `You only have ${formatWhole(surplus)} in surplus. This will put you in a deficit of ${formatWhole(amount - surplus)}.`);
             } else {
-                showAffordVerdict('#f87171', 'Not recommended.', `You are already in a deficit of ${formatWhole(Math.abs(surplus))}. Adding this will increase your deficit to ${formatWhole(Math.abs(surplus) + amount)}.`);
+                showAffordVerdict('var(--negative)', 'Not recommended', `You are already in a deficit of ${formatWhole(Math.abs(surplus))}. Adding this will increase your deficit to ${formatWhole(Math.abs(surplus) + amount)}.`);
             }
         });
 

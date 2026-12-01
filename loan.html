@@ -3,20 +3,18 @@
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Loans & Tuition - Bursar</title>
+    <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="loan.css">
     <script src="connection.js"></script>
     <script src="currency.js"></script>
 </head>
 <body>
-    <div class="glow-container">
-        <div class="glow-blob color-purple"></div>
-        <div class="glow-blob color-blue"></div>
-    </div>
+
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -28,14 +26,14 @@
 
         <div class="sidebar-links">
             <button class="sidebar-link" onclick="window.electronAPI.changePage('dashboard.html')">Dashboard</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('setup.html')">Financial Setup</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('loan.html')">Loans &amp; Tuition</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('history.html')">Expense History</button>
-            <button class="sidebar-link" onclick="window.electronAPI.changePage('income.html')">Income History</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('setup.html')">Financial setup</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('loan.html')">Loans &amp; tuition</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('history.html')">Expense history</button>
+            <button class="sidebar-link" onclick="window.electronAPI.changePage('income.html')">Income history</button>
             <button class="sidebar-link" onclick="window.electronAPI.changePage('settings.html')">Settings</button>
         </div>
 
-        <button class="sign-out-btn" id="signOutBtn">Sign Out</button>
+        <button class="sign-out-btn" id="signOutBtn">Sign out</button>
     </nav>
 
     <header class="top-bar">
@@ -48,16 +46,16 @@
     </header>
 
     <main class="dashboard-content">
-        <h1>Loans &amp; Tuition</h1>
-        <p class="subtitle">The big-picture debt sitting behind your daily budget.</p>
+        <h1>Loans &amp; tuition</h1>
+        <p class="subtitle">The debt behind your daily budget</p>
 
         <section class="semester-card" id="totalDebtCard">
             <div class="semester-loading">Loading your loans...</div>
         </section>
 
         <div class="loans-section-header">
-            <span class="semester-title">Your Loans</span>
-            <button class="log-purchase-btn" id="addLoanBtn">+ Add Loan</button>
+            <span class="semester-title">Your loans</span>
+            <button class="log-purchase-btn" id="addLoanBtn">Add loan</button>
         </div>
 
         <div class="loan-cards-grid" id="loanCardsGrid"></div>
@@ -66,7 +64,7 @@
     <div class="modal-overlay" id="loanModalOverlay">
         <div class="modal-card">
             <div class="modal-header">
-                <span class="modal-title" id="loanModalTitleText">Add a Loan</span>
+                <span class="modal-title" id="loanModalTitleText">Add a loan</span>
                 <button class="modal-close-btn" id="closeLoanModalBtn">✕</button>
             </div>
 
@@ -78,16 +76,16 @@
             <div class="field">
                 <label for="loanType">Type</label>
                 <select id="loanType">
-                    <option value="Student Loan">Student Loan</option>
-                    <option value="Credit Card">Credit Card</option>
-                    <option value="Auto Loan">Auto Loan</option>
-                    <option value="Personal Loan">Personal Loan</option>
+                    <option value="Student Loan">Student loan</option>
+                    <option value="Credit Card">Credit card</option>
+                    <option value="Auto Loan">Auto loan</option>
+                    <option value="Personal Loan">Personal loan</option>
                     <option value="Other">Other</option>
                 </select>
             </div>
 
             <div class="field">
-                <label for="loanPrincipal">Principal Amount</label>
+                <label for="loanPrincipal">Principal amount</label>
                 <div class="dollar-input">
                     <span class="dollar-sign">$</span>
                     <input type="number" id="loanPrincipal" min="0" step="0.01" placeholder="0.00">
@@ -95,25 +93,25 @@
             </div>
 
             <div class="field">
-                <label for="loanInterestRate">Interest Rate (Annual %)</label>
+                <label for="loanInterestRate">Interest rate (Annual %)</label>
                 <input type="number" id="loanInterestRate" min="0" step="0.01" placeholder="0.00">
             </div>
 
             <div class="field">
-                <label for="loanDueDate">Due Date</label>
+                <label for="loanDueDate">Due date</label>
                 <input type="date" id="loanDueDate">
             </div>
 
             <p class="inline-warning" id="loanError"></p>
 
-            <button class="modal-submit-btn" id="submitLoanBtn">Save Loan</button>
+            <button class="modal-submit-btn" id="submitLoanBtn">Save loan</button>
         </div>
     </div>
 
     <div class="modal-overlay" id="paymentModalOverlay">
         <div class="modal-card">
             <div class="modal-header">
-                <span class="modal-title" id="paymentModalTitleText">Make a Payment</span>
+                <span class="modal-title" id="paymentModalTitleText">Make a payment</span>
                 <button class="modal-close-btn" id="closePaymentModalBtn">✕</button>
             </div>
 
@@ -129,32 +127,31 @@
             </div>
 
             <div class="field">
-                <label for="paymentNote">Note <span style="color: #71717a; text-transform: none; letter-spacing: normal;">(optional)</span></label>
+                <label for="paymentNote">Note <span style="color: var(--text-3);">(optional)</span></label>
                 <input type="text" id="paymentNote" placeholder="March payment, extra principal...">
             </div>
 
             <p class="inline-warning" id="paymentError"></p>
 
-            <button class="modal-submit-btn" id="submitPaymentBtn">Log Payment</button>
+            <button class="modal-submit-btn" id="submitPaymentBtn">Log payment</button>
         </div>
     </div>
 
     <div class="modal-overlay" id="paymentCongratsModalOverlay">
         <div class="modal-card congrats-modal-card">
-            <div class="congrats-icon" id="paymentCongratsIcon">💸</div>
-            <div class="congrats-title" id="paymentCongratsTitle">Payment Logged!</div>
+            <div class="congrats-title" id="paymentCongratsTitle">Payment logged</div>
             <p class="congrats-subtitle" id="paymentCongratsSubtitle">Nice work chipping away at your debt.</p>
 
             <div class="congrats-limits" id="paymentCongratsLimits"></div>
 
-            <button class="modal-submit-btn" id="closePaymentCongratsBtn">Nice!</button>
+            <button class="modal-submit-btn" id="closePaymentCongratsBtn">Done</button>
         </div>
     </div>
 
     <div class="modal-overlay" id="historyModalOverlay">
         <div class="modal-card" style="width: 480px;">
             <div class="modal-header">
-                <span class="modal-title" id="historyModalTitleText">Payment History</span>
+                <span class="modal-title" id="historyModalTitleText">Payment history</span>
                 <button class="modal-close-btn" id="closeHistoryModalBtn">✕</button>
             </div>
 
@@ -391,7 +388,7 @@
                             <span class="setup-prompt-title">No loans tracked yet</span>
                             <span class="setup-prompt-desc">Add a loan or tuition balance to see your total outstanding debt here.</span>
                         </div>
-                        <button class="setup-prompt-btn" id="emptyStateAddLoanBtn">Add a Loan</button>
+                        <button class="setup-prompt-btn" id="emptyStateAddLoanBtn">Add a loan</button>
                     </div>
                 `;
                 document.getElementById('emptyStateAddLoanBtn').addEventListener('click', () => openLoanModal());
@@ -408,25 +405,25 @@
 
             container.innerHTML = `
                 <div class="semester-header">
-                    <span class="semester-title">Total Outstanding Debt</span>
+                    <span class="semester-title">Total outstanding debt</span>
                 </div>
                 <div class="semester-stats">
                     <div class="semester-stat">
-                        <span class="semester-stat-value" style="color: ${totalOutstanding > 0 ? '#f87171' : '#4ade80'};">${formatCurrency(totalOutstanding)}</span>
-                        <span class="semester-stat-label">Across ${liabilities.length} ${liabilities.length === 1 ? 'Loan' : 'Loans'}</span>
+                        <span class="semester-stat-value" style="color: ${totalOutstanding > 0 ? 'var(--text)' : 'var(--positive)'};">${formatCurrency(totalOutstanding)}</span>
+                        <span class="semester-stat-label">Across ${liabilities.length} ${liabilities.length === 1 ? 'loan' : 'loans'}</span>
                     </div>
                     <div class="semester-stat">
                         <span class="semester-stat-value">${formatCurrency(totalPrincipal)}</span>
-                        <span class="semester-stat-label">Original Principal</span>
+                        <span class="semester-stat-label">Original principal</span>
                     </div>
                     <div class="semester-stat">
-                        <span class="semester-stat-value" style="color: #4ade80;">${formatCurrency(totalPaid)}</span>
-                        <span class="semester-stat-label">Paid Toward Debt</span>
+                        <span class="semester-stat-value" style="color: var(--positive);">${formatCurrency(totalPaid)}</span>
+                        <span class="semester-stat-label">Paid toward debt</span>
                     </div>
                     ${paidOffCount > 0 ? `
                     <div class="semester-stat">
-                        <span class="semester-stat-value" style="color: #4ade80;">${paidOffCount}</span>
-                        <span class="semester-stat-label">Paid Off</span>
+                        <span class="semester-stat-value" style="color: var(--positive);">${paidOffCount}</span>
+                        <span class="semester-stat-label">Paid off</span>
                     </div>` : ''}
                 </div>
             `;
@@ -469,22 +466,22 @@
                             </div>
                         </div>
 
-                        <div class="loan-balance-value" style="color: #f87171;">
+                        <div class="loan-balance-value">
                             ${formatCurrency(currentBalance)}
                         </div>
-                        <div class="semester-stat-label">Current Balance</div>
+                        <div class="semester-stat-label">Current balance</div>
 
                         <div class="daily-bar-track" style="margin: 14px 0;">
-                            <div class="daily-bar-fill" style="width: ${payoffPercent}%; background: linear-gradient(90deg, #4ade80, #16a34a);"></div>
+                            <div class="daily-bar-fill" style="width: ${payoffPercent}%; background: var(--positive);"></div>
                         </div>
 
                         <div class="loan-card-footer">
                             <div class="loan-card-footer-stat">
-                                <span class="semester-stat-label">Original Principal</span>
+                                <span class="semester-stat-label">Original principal</span>
                                 <span>${formatCurrency(originalPrincipal)}</span>
                             </div>
                             <div class="loan-card-footer-stat">
-                                <span class="semester-stat-label">Interest Rate</span>
+                                <span class="semester-stat-label">Interest rate</span>
                                 <span>${(Number(liability.interestRate) || 0)}%</span>
                             </div>
                             <div class="loan-card-footer-stat">
@@ -494,7 +491,7 @@
                         </div>
 
                         <div class="loan-card-actions">
-                            <button class="modal-submit-btn pay-loan-btn" data-id="${liability.id}">Make a Payment</button>
+                            <button class="modal-submit-btn pay-loan-btn" data-id="${liability.id}">Make a payment</button>
                             <button class="afford-check-btn history-loan-btn" data-id="${liability.id}">History${paymentCount > 0 ? ` (${paymentCount})` : ''}</button>
                         </div>
                     </div>
@@ -506,7 +503,7 @@
                     <div class="loan-row-paid-info">
                         <span class="loan-card-name">${escapeHtml(liability.name)}</span>
                         <span class="loan-type-badge">${escapeHtml(liability.type)}</span>
-                        <span class="paid-off-badge">Paid Off</span>
+                        <span class="paid-off-badge">Paid off</span>
                     </div>
                     <div class="row-actions">
                         <span class="semester-stat-label" style="margin-right: 8px;">${formatCurrency(liability.principalAmount)} principal</span>
@@ -587,8 +584,8 @@
             const submitBtn = document.getElementById('submitLoanBtn');
 
             if (liability) {
-                titleText.innerText = 'Edit Loan';
-                submitBtn.innerText = 'Save Changes';
+                titleText.innerText = 'Edit loan';
+                submitBtn.innerText = 'Save changes';
                 document.getElementById('loanName').value = liability.name || '';
                 document.getElementById('loanType').value = liability.type || 'Student Loan';
                 document.getElementById('loanPrincipal').value = liability.principalAmount || '';
@@ -596,7 +593,7 @@
                 document.getElementById('loanDueDate').value = liability.dueDate || '';
             } else {
                 titleText.innerText = 'Add a Loan';
-                submitBtn.innerText = 'Save Loan';
+                submitBtn.innerText = 'Save loan';
                 document.getElementById('loanName').value = '';
                 document.getElementById('loanType').value = 'Student Loan';
                 document.getElementById('loanPrincipal').value = '';
@@ -665,7 +662,7 @@
             const loanSaved = await saveLiabilities(liabilities);
 
             submitBtn.disabled = false;
-            submitBtn.innerText = isEditing ? 'Save Changes' : 'Save Loan';
+            submitBtn.innerText = isEditing ? 'Save changes' : 'Save loan';
             if (!loanSaved) return;
             closeLoanModal();
             loadLoansPage();
@@ -708,13 +705,13 @@
 
             if (existingPurchase) {
                 titleText.innerText = `Edit Payment: ${liability.name}`;
-                submitBtn.innerText = 'Save Changes';
+                submitBtn.innerText = 'Save changes';
                 paymentAmountInput.value = existingPurchase.amount;
                 document.getElementById('paymentNote').value = existingPurchase.description || '';
                 balanceNote.innerText = `Remaining balance without this payment: ${formatCurrency(balanceExcludingThisPayment)}`;
             } else {
                 titleText.innerText = `Pay: ${liability.name}`;
-                submitBtn.innerText = 'Log Payment';
+                submitBtn.innerText = 'Log payment';
                 paymentAmountInput.value = '';
                 document.getElementById('paymentNote').value = '';
                 balanceNote.innerText = `Remaining balance: ${formatCurrency(balanceExcludingThisPayment)}`;
@@ -781,7 +778,7 @@
             const newBalance = paidLoan ? calculateCurrentBalance(paidLoan, purchases) : null;
 
             submitBtn.disabled = false;
-            submitBtn.innerText = isEditing ? 'Save Changes' : 'Log Payment';
+            submitBtn.innerText = isEditing ? 'Save changes' : 'Log payment';
             if (!paymentSaved) return;
             closePaymentModal();
             loadLoansPage();
@@ -792,7 +789,6 @@
 
         const paymentCongratsModalOverlay = document.getElementById('paymentCongratsModalOverlay');
         const closePaymentCongratsBtn = document.getElementById('closePaymentCongratsBtn');
-        const paymentCongratsIcon = document.getElementById('paymentCongratsIcon');
         const paymentCongratsTitle = document.getElementById('paymentCongratsTitle');
         const paymentCongratsSubtitle = document.getElementById('paymentCongratsSubtitle');
         const paymentCongratsLimits = document.getElementById('paymentCongratsLimits');
@@ -800,16 +796,15 @@
         function showPaymentCongrats(liability, newBalance) {
             const paidOff = isPaidOff(newBalance);
 
-            paymentCongratsIcon.innerText = paidOff ? '🎉' : '💸';
-            paymentCongratsTitle.innerText = paidOff ? 'Loan Paid Off!' : 'Payment Logged!';
+            paymentCongratsTitle.innerText = paidOff ? 'Loan paid off' : 'Payment logged';
             paymentCongratsSubtitle.innerText = paidOff
-                ? `You've fully paid off ${liability.name}. Great work!`
+                ? `You've paid off ${liability.name}.`
                 : `Nice work chipping away at ${liability.name}. Here's your updated balance:`;
 
             paymentCongratsLimits.innerHTML = `
                 <div class="congrats-limit-box">
-                    <span class="congrats-limit-value" style="color: ${paidOff ? '#4ade80' : '#f87171'};">${formatCurrency(newBalance)}</span>
-                    <span class="congrats-limit-label">Remaining Balance</span>
+                    <span class="congrats-limit-value" style="color: ${paidOff ? 'var(--positive)' : 'var(--negative)'};">${formatCurrency(newBalance)}</span>
+                    <span class="congrats-limit-label">Remaining balance</span>
                 </div>
             `;
 
@@ -828,7 +823,7 @@
         });
 
         function launchConfetti() {
-            const colors = ['#4ade80', '#6366f1', '#f59e0b', '#f87171', '#38bdf8', '#facc15'];
+            const colors = ['#4ade80', '#e0a84e', '#f59e0b', '#f87171', '#38bdf8', '#facc15'];
             const container = document.createElement('div');
             container.className = 'confetti-container';
             document.body.appendChild(container);
