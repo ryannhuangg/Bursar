@@ -84,13 +84,7 @@ if (!gotTheLock) {
         mainWindow = new BrowserWindow({
             width: 800,
             height: 600,
-            backgroundColor: '#0a0a0c',
-            frame: true,
-            titleBarOverlay: {
-                color: '#0a0a0c',
-                symbolColor: '#ffffff',
-                height: 32
-            },
+            backgroundColor: '#141415',
             webPreferences: {
                 contextIsolation: true,
                 nodeIntegration: false,
@@ -194,7 +188,7 @@ if (!gotTheLock) {
     async function deleteAllUserData() {
         const { data: userData, error: userError } = await supabase.auth.getUser();
         if (userError || !userData?.user) {
-            return { userId: null, error: 'Not signed in.' };
+            return { error: 'Not signed in.' };
         }
 
         const { error } = await supabase
@@ -202,7 +196,7 @@ if (!gotTheLock) {
             .delete()
             .eq('user_id', userData.user.id);
 
-        return { userId: userData.user.id, error: error ? error.message : null };
+        return { error: error ? error.message : null };
     }
 
     ipcMain.handle('wipe-user-data', async () => {

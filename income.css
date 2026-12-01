@@ -175,6 +175,7 @@ h1 {
 }
 
 .chart-section {
+    overflow-y: auto;
     width: 320px;
     flex-shrink: 0;
     background-color: var(--bg-deep);
@@ -254,7 +255,7 @@ h1 {
 .delete-purchase-btn {
     background: none;
     border: none;
-    color: var(--negative);
+    color: var(--text-3);
     font-size: 14px;
     cursor: pointer;
     padding: 8px;
@@ -397,83 +398,6 @@ h1 {
 .sidebar-overlay.visible {
     opacity: 1;
     pointer-events: auto;
-}
-
-.undo-toast {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    background-color: var(--card);
-    border: 1px solid var(--control-line);
-    color: var(--text);
-    padding: 12px 16px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transform: translateY(100px);
-    opacity: 0;
-    transition: transform 160ms var(--ease), opacity 160ms var(--ease);
-    z-index: 50;
-}
-
-.undo-toast.visible {
-    transform: scale(0.98);
-    opacity: 1;
-}
-
-.error-toast {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    background-color: var(--negative-soft-bg);
-    border: 1px solid var(--negative-line);
-    color: var(--negative);
-    padding: 12px 16px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    max-width: 360px;
-    transform: translateY(100px);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 160ms var(--ease), opacity 160ms var(--ease);
-    z-index: 55;
-}
-
-.error-toast.visible {
-    transform: scale(0.98);
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.error-toast button {
-    background: none;
-    border: none;
-    color: var(--negative);
-    cursor: pointer;
-    width: auto;
-    margin: 0;
-    padding: 0 2px;
-    font-size: 13px;
-}
-
-#undoBtn {
-    background-color: var(--control-line);
-    color: var(--text);
-    border: none;
-    padding: 8px 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 13px;
-    font-family: inherit;
-    font-weight: 500;
-    transition: background-color 160ms var(--ease);
-}
-
-#undoBtn:hover {
-    background-color: var(--text-faint);
 }
 
 .modal-overlay {
@@ -879,8 +803,8 @@ h1 {
 
 .pie-legend {
     display: flex;
-    flex-direction: column;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
 }
 
 .legend-item {
@@ -896,24 +820,6 @@ h1 {
     width: 14px;
     height: 14px;
     border-radius: 50%;
-}
-
-.global-tooltip {
-    position: fixed;
-    background: var(--card);
-    border: 1px solid var(--control-line);
-    color: var(--text);
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0;
-    transition: opacity 0.1s;
-}
-
-.global-tooltip.show {
-    opacity: 1;
 }
 
 .steady-income-toggle {
@@ -1003,11 +909,6 @@ h1 {
     position: relative;
 }
 
-.congrats-icon {
-    font-size: 40px;
-    margin-bottom: 4px;
-}
-
 .congrats-title {
     font-size: 20px;
     font-weight: 500;
@@ -1048,39 +949,6 @@ h1 {
     color: var(--text-2);
 }
 
-.confetti-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 60;
-}
-
-.confetti-piece {
-    position: absolute;
-    top: -20px;
-    width: 8px;
-    height: 14px;
-    opacity: 0.9;
-    animation-name: confetti-fall;
-    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    animation-iteration-count: 1;
-}
-
-@keyframes confetti-fall {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(105vh) rotate(540deg);
-        opacity: 0.4;
-    }
-}
-
 @media (max-width: 800px) {
     .history-content {
         flex-direction: column;
@@ -1115,17 +983,18 @@ h1 {
 }
 
 .filter-field label {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--text-2);
 }
 
 .filter-field select,
 .filter-field input[type="date"],
 .filter-field input[type="text"] {
-    padding: 8px 12px;
+    height: 36px;
+    padding: 0 12px;
     background-color: var(--raised);
     border: 1px solid var(--control-line);
-    border-radius: 6px;
+    border-radius: 8px;
     color: var(--text);
     font-size: 13px;
     font-family: inherit;
@@ -1162,8 +1031,9 @@ h1 {
     background: none;
     border: 1px solid var(--control-line);
     color: var(--text-2);
-    border-radius: 6px;
-    padding: 8px 12px;
+    border-radius: 8px;
+    height: 36px;
+    padding: 0 12px;
     font-size: 13px;
     cursor: pointer;
     width: auto;
@@ -1173,4 +1043,11 @@ h1 {
 .filter-clear-btn:hover {
     color: var(--text);
     border-color: var(--accent);
+}
+
+/* Amounts line up on the decimal point. */
+.history-table-wrapper .recent-table th:nth-child(4),
+.history-table-wrapper .recent-table td:nth-child(4) {
+    text-align: right;
+    padding-right: 32px;
 }

@@ -644,11 +644,6 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     position: relative;
 }
 
-.congrats-icon {
-    font-size: 40px;
-    margin-bottom: 4px;
-}
-
 .congrats-title {
     font-size: 20px;
     font-weight: 500;
@@ -660,37 +655,4 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     font-size: 13px;
     color: var(--text-2);
     margin-bottom: 0;
-}
-
-.confetti-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 60;
-}
-
-.confetti-piece {
-    position: absolute;
-    top: -20px;
-    width: 8px;
-    height: 14px;
-    opacity: 0.9;
-    animation-name: confetti-fall;
-    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    animation-iteration-count: 1;
-}
-
-@keyframes confetti-fall {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(105vh) rotate(540deg);
-        opacity: 0.4;
-    }
 }

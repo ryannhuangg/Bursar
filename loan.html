@@ -21,7 +21,7 @@
     <nav class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <span class="sidebar-title">Menu</span>
-            <button class="close-btn" id="closeSidebarBtn">✕</button>
+            <button class="close-btn" aria-label="Close" id="closeSidebarBtn">✕</button>
         </div>
 
         <div class="sidebar-links">
@@ -65,7 +65,7 @@
         <div class="modal-card">
             <div class="modal-header">
                 <span class="modal-title" id="loanModalTitleText">Add a loan</span>
-                <button class="modal-close-btn" id="closeLoanModalBtn">✕</button>
+                <button class="modal-close-btn" aria-label="Close" id="closeLoanModalBtn">✕</button>
             </div>
 
             <div class="field">
@@ -112,7 +112,7 @@
         <div class="modal-card">
             <div class="modal-header">
                 <span class="modal-title" id="paymentModalTitleText">Make a payment</span>
-                <button class="modal-close-btn" id="closePaymentModalBtn">✕</button>
+                <button class="modal-close-btn" aria-label="Close" id="closePaymentModalBtn">✕</button>
             </div>
 
             <p class="category-limit-note" id="paymentBalanceNote" style="margin: -8px 0 16px 0;"></p>
@@ -152,7 +152,7 @@
         <div class="modal-card" style="width: 480px;">
             <div class="modal-header">
                 <span class="modal-title" id="historyModalTitleText">Payment history</span>
-                <button class="modal-close-btn" id="closeHistoryModalBtn">✕</button>
+                <button class="modal-close-btn" aria-label="Close" id="closeHistoryModalBtn">✕</button>
             </div>
 
             <div class="recent-table-wrapper" style="max-height: 320px;">
@@ -172,11 +172,7 @@
         </div>
     </div>
 
-    <div id="undoToast" class="undo-toast">
-        <span>Loan deleted.</span>
-        <button id="undoBtn">Undo</button>
-    </div>
-
+    <script src="common.js"></script>
     <script>
         const hamburgerBtn = document.getElementById('hamburgerBtn');
         const closeSidebarBtn = document.getElementById('closeSidebarBtn');
@@ -203,95 +199,12 @@
             window.electronAPI.changePage('login.html');
         });
 
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.innerText = str == null ? '' : str;
-            return div.innerHTML;
-        }
-
-        function formatCurrency(amount) {
-            return getCurrencySymbol() + (Number(amount) || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-
-        function getLocalISO(d) {
-            const offset = d.getTimezoneOffset();
-            const local = new Date(d.getTime() - offset * 60 * 1000);
-            return local.toISOString().split('T')[0];
-        }
-
-        function todayISO() {
-            return getLocalISO(new Date());
-        }
-
-        let undoTimeout = null;
-        let undoType = '';
-
-        let lastDeletedLiability = null;
-        let lastDeletedLiabilityIndex = -1;
-
-        let lastDeletedPayment = null;
-        let lastDeletedPaymentIndex = -1;
-
-        function showUndoToast(type) {
-            undoType = type;
-            const toast = document.getElementById('undoToast');
-            const toastText = toast.querySelector('span');
-
-            if (type === 'loan') {
-                toastText.innerText = 'Loan deleted.';
-            } else if (type === 'payment') {
-                toastText.innerText = 'Payment deleted.';
-            }
-
-            toast.classList.add('visible');
-            if (undoTimeout) clearTimeout(undoTimeout);
-            undoTimeout = setTimeout(() => {
-                toast.classList.remove('visible');
-                if (type === 'loan') lastDeletedLiability = null;
-                if (type === 'payment') lastDeletedPayment = null;
-            }, 5000);
-        }
-
-        document.getElementById('undoBtn').addEventListener('click', async () => {
-            if (undoType === 'loan' && lastDeletedLiability !== null) {
-                const liabilities = await loadLiabilities();
-                const insertAt = Math.max(0, Math.min(lastDeletedLiabilityIndex, liabilities.length));
-                liabilities.splice(insertAt, 0, lastDeletedLiability);
-                if (!(await saveLiabilities(liabilities))) return;
-
-                loadLoansPage();
-
-                document.getElementById('undoToast').classList.remove('visible');
-                lastDeletedLiability = null;
-            } else if (undoType === 'payment' && lastDeletedPayment !== null) {
-                const purchases = await loadPurchases();
-                const insertAt = Math.max(0, Math.min(lastDeletedPaymentIndex, purchases.length));
-                purchases.splice(insertAt, 0, lastDeletedPayment);
-                if (!(await savePurchases(purchases))) return;
-
-                loadLoansPage();
-                if (historyModalOverlay.classList.contains('visible')) {
-                    renderHistoryTable();
-                }
-
-                document.getElementById('undoToast').classList.remove('visible');
-                lastDeletedPayment = null;
-            }
-            if (undoTimeout) clearTimeout(undoTimeout);
-        });
         async function loadLiabilities() {
             const value = await loadKey('liabilities');
             return Array.isArray(value) ? value : [];
         }
 
         const saveLiabilities = (liabilities) => saveKey('liabilities', liabilities);
-
-        async function loadPurchases() {
-            const value = await loadKey('purchases');
-            return Array.isArray(value) ? value : [];
-        }
-
-        const savePurchases = (purchases) => saveKey('purchases', purchases);
 
         function calculateLoanState(liability, purchases) {
             const rate = Number(liability.interestRate) || 0;
@@ -538,13 +451,14 @@
                     const lIndex = liabilities.findIndex(l => l.id === btn.dataset.id);
                     if (lIndex === -1) return;
 
-                    lastDeletedLiability = liabilities[lIndex];
-                    lastDeletedLiabilityIndex = lIndex;
-
-                    liabilities.splice(lIndex, 1);
+                    const [removed] = liabilities.splice(lIndex, 1);
                     if (!(await saveLiabilities(liabilities))) return;
                     loadLoansPage();
-                    showUndoToast('loan');
+                    showUndoToast('Loan deleted.', async () => {
+                        const current = await loadLiabilities();
+                        current.splice(Math.min(lIndex, current.length), 0, removed);
+                        if (await saveLiabilities(current)) loadLoansPage();
+                    });
                 });
             });
 
@@ -810,7 +724,7 @@
 
             paymentCongratsModalOverlay.classList.add('visible');
             launchConfetti();
-            playPaymentSound();
+            playFanfareSound();
         }
 
         function closePaymentCongratsModal() {
@@ -822,91 +736,6 @@
             if (e.target === paymentCongratsModalOverlay) closePaymentCongratsModal();
         });
 
-        function launchConfetti() {
-            const colors = ['#4ade80', '#e0a84e', '#f59e0b', '#f87171', '#38bdf8', '#facc15'];
-            const container = document.createElement('div');
-            container.className = 'confetti-container';
-            document.body.appendChild(container);
-
-            const pieceCount = 90;
-            for (let i = 0; i < pieceCount; i++) {
-                const piece = document.createElement('div');
-                piece.className = 'confetti-piece';
-                piece.style.left = `${Math.random() * 100}vw`;
-                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                piece.style.animationDuration = `${2.2 + Math.random() * 1.6}s`;
-                piece.style.animationDelay = `${Math.random() * 0.4}s`;
-                piece.style.transform = `rotate(${Math.random() * 360}deg)`;
-                if (Math.random() > 0.5) {
-                    piece.style.borderRadius = '50%';
-                }
-                container.appendChild(piece);
-            }
-
-            setTimeout(() => {
-                container.remove();
-            }, 4500);
-        }
-
-        let paymentAudioCtx = null;
-
-        document.addEventListener('click', function unlockPaymentAudio() {
-            if (!paymentAudioCtx) {
-                paymentAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (paymentAudioCtx.state === 'suspended') paymentAudioCtx.resume();
-            document.removeEventListener('click', unlockPaymentAudio);
-        }, { once: true });
-
-        function playBrassNote(ctx, freq, startTime, length, peakGain) {
-            const filter = ctx.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.value = 2200;
-            filter.Q.value = 0.7;
-
-            const gainNode = ctx.createGain();
-            filter.connect(gainNode);
-            gainNode.connect(ctx.destination);
-
-            [-4, 4].forEach((detuneCents) => {
-                const osc = ctx.createOscillator();
-                osc.type = 'sawtooth';
-                osc.frequency.value = freq;
-                osc.detune.value = detuneCents;
-                osc.connect(filter);
-                osc.start(startTime);
-                osc.stop(startTime + length + 0.05);
-            });
-
-            const attack = 0.03;
-            const release = length * 0.55;
-            gainNode.gain.setValueAtTime(0.0001, startTime);
-            gainNode.gain.exponentialRampToValueAtTime(peakGain, startTime + attack);
-            gainNode.gain.setValueAtTime(peakGain, startTime + length - release);
-            gainNode.gain.exponentialRampToValueAtTime(0.0001, startTime + length);
-        }
-
-        function playPaymentSound() {
-            if (localStorage.getItem('soundsMuted') === 'true') return;
-            try {
-                if (!paymentAudioCtx) {
-                    paymentAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                const ctx = paymentAudioCtx;
-                if (ctx.state === 'suspended') ctx.resume();
-
-                const notes = [
-                    { freq: 392.00, start: 0,    length: 0.16, gain: 0.16 },
-                    { freq: 523.25, start: 0.18, length: 0.16, gain: 0.16 },
-                    { freq: 659.25, start: 0.36, length: 0.5,  gain: 0.20 }
-                ];
-
-                notes.forEach(({ freq, start, length, gain }) => {
-                    playBrassNote(ctx, freq, ctx.currentTime + start, length, gain);
-                });
-            } catch (e) {
-            }
-        }
         let historyLoanId = null;
         let historyLoanCache = null;
 
@@ -978,14 +807,17 @@
                     const pIndex = purchases.findIndex(p => p.id === btn.dataset.id);
                     if (pIndex === -1) return;
 
-                    lastDeletedPayment = purchases[pIndex];
-                    lastDeletedPaymentIndex = pIndex;
-
-                    purchases.splice(pIndex, 1);
+                    const [removed] = purchases.splice(pIndex, 1);
                     if (!(await savePurchases(purchases))) return;
                     await renderHistoryTable();
                     loadLoansPage();
-                    showUndoToast('payment');
+                    showUndoToast('Payment deleted.', async () => {
+                        const current = await loadPurchases();
+                        current.splice(Math.min(pIndex, current.length), 0, removed);
+                        if (!(await savePurchases(current))) return;
+                        loadLoansPage();
+                        if (historyModalOverlay.classList.contains('visible')) renderHistoryTable();
+                    });
                 });
             });
         }

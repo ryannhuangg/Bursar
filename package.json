@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "main.js",
   "scripts": {
-    "start": "nodemon --watch main.js --watch index.html --watch style.css --exec npx electron .",
+    "start": "nodemon --watch main.js --watch preload.js --exec npx electron .",
     "dist": "electron-builder",
     "dist:mac": "electron-builder --mac",
     "dist:win": "electron-builder --win"

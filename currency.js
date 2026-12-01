@@ -2,7 +2,10 @@ const CURRENCY_SYMBOLS = {
     USD: '$',
     EUR: '€',
     GBP: '£',
-    CAD: '$'
+    CAD: '$',
+    AUD: '$',
+    JPY: '¥',
+    INR: '₹'
 };
 
 function getCurrencyCode() {

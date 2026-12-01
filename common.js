@@ -4,6 +4,12 @@ const DEFAULT_CATEGORIES = [
     { name: 'Necessity', color: '#3b82f6' },
     { name: 'Other', color: '#6b7280' }
 ];
+const INCOME_DEFAULT_CATEGORIES = [
+    { name: 'Job/Wages', color: '#4ade80' },
+    { name: 'Financial Aid', color: '#0ea5e9' },
+    { name: 'Parent Contribution', color: '#a855f7' },
+    { name: 'Other', color: '#6b7280' }
+];
 const NEW_TAG_PALETTE = ['#0ea5e9', '#eab308', '#ec4899', '#10b981', '#f97316', '#8b5cf6', '#14b8a6', '#ef4444'];
 const SPECIAL_TAG_COLORS = {
     'Debt Payment': '#ef4444',
@@ -184,7 +190,7 @@ function pieSvg(slices, total, stroke) {
         angle += share;
         return `<path d="M 0 0 L ${from} A 1 1 0 ${share > 0.5 ? 1 : 0} 1 ${point(angle)} Z" stroke="${stroke}" stroke-width="0.015" ${attrs}></path>`;
     }).join('');
-    return `<svg viewBox="-1 -1 2 2" class="daily-pie-chart"><circle r="1" cx="0" cy="0" fill="#232325"></circle>${shapes}</svg>`;
+    return `<svg viewBox="-1 -1 2 2" class="daily-pie-chart"><circle r="1" cx="0" cy="0" fill="#232325"></circle>${shapes}<circle r="0.62" cx="0" cy="0" fill="${stroke}" pointer-events="none"></circle></svg>`;
 }
 
 function showUndoToast(message, action) {
@@ -257,7 +263,8 @@ function createTagPicker(container, defaults, storageKey, onChange) {
             return;
         }
 
-        const color = NEW_TAG_PALETTE[custom.length % NEW_TAG_PALETTE.length];
+        const used = new Set([...defaults, ...custom].map((c) => c.color));
+        const color = NEW_TAG_PALETTE.find((c) => !used.has(c)) ?? NEW_TAG_PALETTE[custom.length % NEW_TAG_PALETTE.length];
         custom.push({ name, color });
         await saveList(storageKey, custom);
         await render(name);
@@ -386,6 +393,86 @@ async function runSubscriptionPayments() {
     return { count, total, names };
 }
 
+const FREQUENCY_DAYS = { weekly: 7, biweekly: 14 };
+
+async function loadSteadyIncome() {
+    const value = await loadKey('steady_income');
+    return value?.payAmount && value?.startDate ? value : null;
+}
+
+const saveSteadyIncome = (data) => saveList('steady_income', data);
+
+function addInterval(dateString, frequency, dayOfMonth) {
+    if (frequency === 'monthly') return addSubscriptionInterval(dateString, 'monthly', dayOfMonth);
+    const d = new Date(dateString + 'T00:00:00');
+    d.setDate(d.getDate() + (FREQUENCY_DAYS[frequency] || 7));
+    return getLocalISO(d);
+}
+
+let steadyIncomeQueue = Promise.resolve();
+function processSteadyIncomePaydays() {
+    const result = steadyIncomeQueue.then(runSteadyIncomePaydays);
+    steadyIncomeQueue = result.catch(() => {});
+    return result;
+}
+
+async function runSteadyIncomePaydays() {
+    const steady = await loadSteadyIncome();
+    if (!steady) return { count: 0, total: 0 };
+
+    const today = todayISO();
+    const income = await loadIncome();
+    const lastPayday = steady.nextPaydayDate || steady.startDate;
+    const payDay = new Date(steady.startDate + 'T00:00:00').getDate();
+    let nextPayday = lastPayday;
+    let count = 0;
+
+    while (nextPayday <= today) {
+        // Skip paydays already logged by a run whose marker save failed.
+        if (!income.some((e) => e.steadyPayday && e.date === nextPayday)) {
+            income.push({
+                id: newId(),
+                amount: steady.payAmount,
+                description: steady.jobName || 'Steady Income',
+                tag: 'Job/Wages',
+                date: nextPayday,
+                steadyPayday: true
+            });
+            count += 1;
+        }
+        nextPayday = addInterval(nextPayday, steady.payFrequency, payDay);
+    }
+
+    if (count && !(await saveIncome(income))) return { count: 0, total: 0 };
+    if (nextPayday !== lastPayday) {
+        steady.nextPaydayDate = nextPayday;
+        await saveSteadyIncome(steady);
+    }
+
+    return { count, total: count * (Number(steady.payAmount) || 0), jobName: steady.jobName };
+}
+
+function launchConfetti() {
+    const colors = ['#4ade80', '#e0a84e', '#f59e0b', '#f87171', '#38bdf8', '#facc15'];
+    const container = document.createElement('div');
+    container.className = 'confetti-container';
+    document.body.appendChild(container);
+
+    for (let i = 0; i < 90; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = `${2.2 + Math.random() * 1.6}s`;
+        piece.style.animationDelay = `${Math.random() * 0.4}s`;
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+        if (Math.random() > 0.5) piece.style.borderRadius = '50%';
+        container.appendChild(piece);
+    }
+
+    setTimeout(() => container.remove(), 4500);
+}
+
 function getFinancialStats() {
     financialStatsCache ??= computeFinancialStats().catch((err) => {
         financialStatsCache = null;
@@ -456,7 +543,112 @@ async function computeFinancialStats() {
     };
 }
 
+const PURCHASE_MODAL_HTML = `
+    <div class="modal-overlay" id="purchaseModalOverlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span class="modal-title" id="purchaseModalTitleText">Log a purchase</span>
+                <button class="modal-close-btn" aria-label="Close" id="closePurchaseModalBtn">✕</button>
+            </div>
+
+            <div class="collapsible-section" id="oneTimePurchaseFields">
+                <div class="field">
+                    <label for="purchaseAmount">Amount</label>
+                    <div class="dollar-input">
+                        <span class="dollar-sign">$</span>
+                        <input type="number" id="purchaseAmount" min="0" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="purchaseDescription">What was it?</label>
+                    <input type="text" id="purchaseDescription" placeholder="Coffee, groceries...">
+                </div>
+
+                <div class="field">
+                    <label for="purchaseDate">Date</label>
+                    <input type="date" id="purchaseDate">
+                </div>
+
+                <div class="field">
+                    <label>Category</label>
+                    <div class="tag-group" id="purchaseTags"></div>
+                </div>
+
+                <div class="field" id="fundSourceField">
+                    <label>Fund this with</label>
+                    <div class="tag-group" id="fundSourceGroup">
+                        <button type="button" class="tag-btn selected" data-source="daily">Daily budget</button>
+                        <button type="button" class="tag-btn" data-source="surplus">Surplus</button>
+                    </div>
+                    <p class="category-limit-note" id="fundSourceNote"></p>
+                </div>
+
+                <div class="field-checkbox">
+                    <input type="checkbox" id="purchaseSplitToggle">
+                    <label for="purchaseSplitToggle">Split this purchase</label>
+                </div>
+
+                <div class="field" id="reimbursementField" style="display: none;">
+                    <label for="purchaseReimbursement">Expected reimbursement</label>
+                    <div class="dollar-input">
+                        <span class="dollar-sign">$</span>
+                        <input type="number" id="purchaseReimbursement" min="0" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+
+                <p class="inline-warning" id="purchaseError"></p>
+
+                <button class="modal-submit-btn" id="submitPurchaseBtn">Log purchase</button>
+            </div>
+
+            <button class="steady-income-toggle" id="subscriptionToggleBtn" type="button">+ Set up a subscription</button>
+
+            <div class="steady-income-section collapsible-section collapsed" id="subscriptionSection">
+                <div class="steady-income-title-row">
+                    <p class="steady-income-desc">Have a recurring subscription, like a gym membership? Set it once and it'll auto-charge itself on the billing date.</p>
+                </div>
+
+                <div id="subscriptionListContainer"></div>
+
+                <div class="field">
+                    <label for="subscriptionName">Subscription name</label>
+                    <input type="text" id="subscriptionName" placeholder="Spotify, gym membership...">
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="subscriptionAmount">Amount</label>
+                        <div class="dollar-input">
+                            <span class="dollar-sign">$</span>
+                            <input type="number" id="subscriptionAmount" min="0" step="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="subscriptionFrequency">Billed</label>
+                        <select id="subscriptionFrequency">
+                            <option value="monthly">Monthly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="subscriptionStartDate">First billing date <span class="field-hint">(next one auto-charges on schedule)</span></label>
+                    <input type="date" id="subscriptionStartDate">
+                </div>
+
+                <p class="inline-warning" id="subscriptionError"></p>
+
+                <button class="modal-submit-btn" id="saveSubscriptionBtn">Add subscription</button>
+            </div>
+        </div>
+    </div>
+`;
+
 function setupPurchaseUI({ refresh, onLogged = () => {} }) {
+    document.body.insertAdjacentHTML('beforeend', PURCHASE_MODAL_HTML);
+    applyCurrencySymbolToStaticFields();
     const byId = (id) => document.getElementById(id);
     const overlay = byId('purchaseModalOverlay');
     const titleText = byId('purchaseModalTitleText');
@@ -724,107 +916,6 @@ function setupPurchaseUI({ refresh, onLogged = () => {} }) {
 }
 
 document.body.insertAdjacentHTML('beforeend', `
-    <div class="modal-overlay" id="purchaseModalOverlay">
-        <div class="modal-card">
-            <div class="modal-header">
-                <span class="modal-title" id="purchaseModalTitleText">Log a purchase</span>
-                <button class="modal-close-btn" id="closePurchaseModalBtn">✕</button>
-            </div>
-
-            <div class="collapsible-section" id="oneTimePurchaseFields">
-                <div class="field">
-                    <label for="purchaseAmount">Amount</label>
-                    <div class="dollar-input">
-                        <span class="dollar-sign">$</span>
-                        <input type="number" id="purchaseAmount" min="0" step="0.01" placeholder="0.00">
-                    </div>
-                </div>
-
-                <div class="field">
-                    <label for="purchaseDescription">What was it?</label>
-                    <input type="text" id="purchaseDescription" placeholder="Coffee, groceries...">
-                </div>
-
-                <div class="field">
-                    <label for="purchaseDate">Date</label>
-                    <input type="date" id="purchaseDate">
-                </div>
-
-                <div class="field">
-                    <label>Category</label>
-                    <div class="tag-group" id="purchaseTags"></div>
-                </div>
-
-                <div class="field" id="fundSourceField">
-                    <label>Fund this with</label>
-                    <div class="tag-group" id="fundSourceGroup">
-                        <button type="button" class="tag-btn selected" data-source="daily">Daily budget</button>
-                        <button type="button" class="tag-btn" data-source="surplus">Surplus</button>
-                    </div>
-                    <p class="category-limit-note" id="fundSourceNote"></p>
-                </div>
-
-                <div class="field-checkbox">
-                    <input type="checkbox" id="purchaseSplitToggle">
-                    <label for="purchaseSplitToggle">Split this purchase</label>
-                </div>
-
-                <div class="field" id="reimbursementField" style="display: none;">
-                    <label for="purchaseReimbursement">Expected reimbursement</label>
-                    <div class="dollar-input">
-                        <span class="dollar-sign">$</span>
-                        <input type="number" id="purchaseReimbursement" min="0" step="0.01" placeholder="0.00">
-                    </div>
-                </div>
-
-                <p class="inline-warning" id="purchaseError"></p>
-
-                <button class="modal-submit-btn" id="submitPurchaseBtn">Log purchase</button>
-            </div>
-
-            <button class="steady-income-toggle" id="subscriptionToggleBtn" type="button">+ Set up a subscription</button>
-
-            <div class="steady-income-section collapsible-section collapsed" id="subscriptionSection">
-                <div class="steady-income-title-row">
-                    <p class="steady-income-desc">Have a recurring subscription, like a gym membership? Set it once and it'll auto-charge itself on the billing date.</p>
-                </div>
-
-                <div id="subscriptionListContainer"></div>
-
-                <div class="field">
-                    <label for="subscriptionName">Subscription name</label>
-                    <input type="text" id="subscriptionName" placeholder="Spotify, gym membership...">
-                </div>
-
-                <div class="field-row">
-                    <div class="field">
-                        <label for="subscriptionAmount">Amount</label>
-                        <div class="dollar-input">
-                            <span class="dollar-sign">$</span>
-                            <input type="number" id="subscriptionAmount" min="0" step="0.01" placeholder="0.00">
-                        </div>
-                    </div>
-                    <div class="field">
-                        <label for="subscriptionFrequency">Billed</label>
-                        <select id="subscriptionFrequency">
-                            <option value="monthly">Monthly</option>
-                            <option value="yearly">Yearly</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="field">
-                    <label for="subscriptionStartDate">First billing date <span class="field-hint">(next one auto-charges on schedule)</span></label>
-                    <input type="date" id="subscriptionStartDate">
-                </div>
-
-                <p class="inline-warning" id="subscriptionError"></p>
-
-                <button class="modal-submit-btn" id="saveSubscriptionBtn">Add subscription</button>
-            </div>
-        </div>
-    </div>
-
     <div id="undoToast" class="undo-toast">
         <span></span>
         <button id="undoBtn">Undo</button>
@@ -832,15 +923,11 @@ document.body.insertAdjacentHTML('beforeend', `
 
     <div id="errorToast" class="error-toast">
         <span></span>
-        <button id="errorToastCloseBtn">✕</button>
+        <button id="errorToastCloseBtn" aria-label="Dismiss">✕</button>
     </div>
 
     <div id="globalTooltip" class="global-tooltip"></div>
 `);
-
-document.querySelectorAll('.dollar-sign').forEach((el) => {
-    el.textContent = getCurrencySymbol();
-});
 
 document.getElementById('undoBtn').addEventListener('click', async () => {
     const action = undoAction;

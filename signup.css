@@ -185,21 +185,6 @@ button {
     transform: scale(0.98);
 }
 
-.button-group {
-    display: flex;
-    gap: 12px;
-    width: 100%;
-}
-
-.button-group .google-btn {
-    flex: 1;
-    padding: 12px;
-    border-radius: 6px;
-    font-weight: 500;
-    cursor: pointer;
-    text-align: center;
-}
-
 .back-btn {
     background: none;
     color: var(--text-2);

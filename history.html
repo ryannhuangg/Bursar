@@ -20,7 +20,7 @@
     <nav class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <span class="sidebar-title">Menu</span>
-            <button class="close-btn" id="closeSidebarBtn">✕</button>
+            <button class="close-btn" aria-label="Close" id="closeSidebarBtn">✕</button>
         </div>
 
         <div class="sidebar-links">
@@ -118,7 +118,7 @@
         <div class="modal-card">
             <div class="modal-header">
                 <span class="modal-title">Can I afford this?</span>
-                <button class="modal-close-btn" id="closeAffordModalBtn">✕</button>
+                <button class="modal-close-btn" aria-label="Close" id="closeAffordModalBtn">✕</button>
             </div>
             <p class="steady-income-desc" style="margin: -8px 0 16px 0;">Have a party or last-minute plans? Check if you can afford it and see exactly how it'll affect your budget before you spend.</p>
 
@@ -156,8 +156,7 @@
         const hasCustomRange = () => !!(filterFrom || filterTo);
 
         function formatDate(dateString) {
-            const [year, month, day] = dateString.split('-');
-            return `${month}/${day}/${year}`;
+            return new Date(dateString + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
         }
 
         function syncTabHighlight() {
@@ -254,7 +253,7 @@
             }
 
             const slices = entries.map(([tag, amount]) => ({ amount, color: colorFor(tag), desc: `${tag} Total`, tag }));
-            $('pieChartContainer').innerHTML = pieSvg(slices, total, '#19191b');
+            $('pieChartContainer').innerHTML = pieSvg(slices, total, '#0f0f10') + `<div class="pie-center">${formatWhole(total)}<span>spent</span></div>`;
             $('pieLegendContainer').innerHTML = legendHtml(entries.map(([tag]) => tag), colorFor);
         }
 
@@ -275,7 +274,7 @@
                         statusDisplay = `<span style="color: var(--positive);">Reimbursed (${formatCurrency(p.reimbursement)})</span>`;
                         costDisplay = `<span style="text-decoration: line-through; color: var(--text-2); margin-right: 6px;">${formatCurrency(p.amount)}</span> ${formatCurrency(netAmount(p))}`;
                     } else {
-                        statusDisplay = `<span style="color: var(--accent);">${formatCurrency(p.reimbursement)} Pending</span>
+                        statusDisplay = `<span style="color: var(--accent);">${formatCurrency(p.reimbursement)} pending</span>
                             <input type="checkbox" class="settle-reimbursement-chk" data-id="${p.id}" style="margin-left: 6px; cursor: pointer; vertical-align: middle;" title="Mark as received">`;
                     }
                 } else if (isSurplusFunded(p)) {

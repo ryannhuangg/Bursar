@@ -20,7 +20,7 @@
     <nav class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <span class="sidebar-title">Menu</span>
-            <button class="close-btn" id="closeSidebarBtn">✕</button>
+            <button class="close-btn" aria-label="Close" id="closeSidebarBtn">✕</button>
         </div>
 
         <div class="sidebar-links">
@@ -69,7 +69,7 @@
         <div class="modal-card">
             <div class="modal-header">
                 <span class="modal-title">Purchase goal</span>
-                <button class="modal-close-btn" id="closeGoalModalBtn">✕</button>
+                <button class="modal-close-btn" aria-label="Close" id="closeGoalModalBtn">✕</button>
             </div>
 
             <div class="second-goal-header" id="goal1HeaderRow" style="display: none;">
@@ -139,7 +139,7 @@
         <div class="modal-card">
             <div class="modal-header">
                 <span class="modal-title" id="incomeModalTitleText">Log income</span>
-                <button class="modal-close-btn" id="closeIncomeModalBtn">✕</button>
+                <button class="modal-close-btn" aria-label="Close" id="closeIncomeModalBtn">✕</button>
             </div>
 
             <div class="collapsible-section" id="oneTimeIncomeFields">
@@ -235,7 +235,7 @@
         <div class="modal-card">
             <div class="modal-header">
                 <span class="modal-title">Can I afford this?</span>
-                <button class="modal-close-btn" id="closeAffordModalBtn">✕</button>
+                <button class="modal-close-btn" aria-label="Close" id="closeAffordModalBtn">✕</button>
             </div>
             <p class="steady-income-desc" style="margin: -8px 0 16px 0;">Have a party or last-minute plans? Check if you can afford it and see exactly how it'll affect your budget before you spend.</p>
 
@@ -273,15 +273,6 @@
             weekly: { title: 'Weekly', limit: "This week's limit", spent: 'Spent this week', empty: 'No purchases this week.', warn: 105 },
             monthly: { title: 'Monthly', limit: "This month's limit", spent: 'Spent this month', empty: 'No purchases this month.', warn: 450 }
         };
-
-        const INCOME_DEFAULT_CATEGORIES = [
-            { name: 'Job/Wages', color: '#4ade80' },
-            { name: 'Financial Aid', color: '#0ea5e9' },
-            { name: 'Parent Contribution', color: '#a855f7' },
-            { name: 'Other', color: '#6b7280' }
-        ];
-
-        const FREQUENCY_DAYS = { weekly: 7, biweekly: 14 };
 
         const clampPercent = (v) => Math.max(0, Math.min(100, Number(v) || 0));
 
@@ -383,63 +374,6 @@
                 total += dayLimit(d);
             }
             return total;
-        }
-
-        async function loadSteadyIncome() {
-            const value = await loadKey('steady_income');
-            return value?.payAmount && value?.startDate ? value : null;
-        }
-
-        const saveSteadyIncome = (data) => saveList('steady_income', data);
-
-        function addInterval(dateString, frequency, dayOfMonth) {
-            if (frequency === 'monthly') return addSubscriptionInterval(dateString, 'monthly', dayOfMonth);
-            const d = new Date(dateString + 'T00:00:00');
-            d.setDate(d.getDate() + (FREQUENCY_DAYS[frequency] || 7));
-            return getLocalISO(d);
-        }
-
-        let steadyIncomeQueue = Promise.resolve();
-        function processSteadyIncomePaydays() {
-            const result = steadyIncomeQueue.then(runSteadyIncomePaydays);
-            steadyIncomeQueue = result.catch(() => {});
-            return result;
-        }
-
-        async function runSteadyIncomePaydays() {
-            const steady = await loadSteadyIncome();
-            if (!steady) return { count: 0, total: 0 };
-
-            const today = todayISO();
-            const income = await loadIncome();
-            const lastPayday = steady.nextPaydayDate || steady.startDate;
-            const payDay = new Date(steady.startDate + 'T00:00:00').getDate();
-            let nextPayday = lastPayday;
-            let count = 0;
-
-            while (nextPayday <= today) {
-                // Skip paydays already logged by a run whose marker save failed.
-                if (!income.some((e) => e.steadyPayday && e.date === nextPayday)) {
-                    income.push({
-                        id: newId(),
-                        amount: steady.payAmount,
-                        description: steady.jobName || 'Steady Income',
-                        tag: 'Job/Wages',
-                        date: nextPayday,
-                        steadyPayday: true
-                    });
-                    count += 1;
-                }
-                nextPayday = addInterval(nextPayday, steady.payFrequency, payDay);
-            }
-
-            if (count && !(await saveIncome(income))) return { count: 0, total: 0 };
-            if (nextPayday !== lastPayday) {
-                steady.nextPaydayDate = nextPayday;
-                await saveSteadyIncome(steady);
-            }
-
-            return { count, total: count * (Number(steady.payAmount) || 0), jobName: steady.jobName };
         }
 
         async function loadSemesterSummary() {
@@ -594,7 +528,7 @@
             const pieTotal = Math.max(timeframeLimit || 0, timeframeSpent) || 1;
             const pieChartHTML = timeframePurchases.length === 0
                 ? `<div class="empty-pie">${tab.empty}</div>`
-                : pieSvg(timeframePurchases.map((p) => ({ amount: netAmount(p), color: colorFor(p.tag), desc: p.description, tag: p.tag })), pieTotal, '#1a1a1e');
+                : pieSvg(timeframePurchases.map((p) => ({ amount: netAmount(p), color: colorFor(p.tag), desc: p.description, tag: p.tag })), pieTotal, '#19191b');
 
             const limitColor = untracked ? 'var(--text-2)' : timeframeLimit < 0 ? 'var(--negative)' : timeframeLimit < tab.warn ? 'var(--accent)' : 'var(--positive)';
             const boostBadge = !noBudget && currentSpendTab === 'daily' && weightFactor > 1 && isBoostDay(new Date())
@@ -1245,27 +1179,6 @@
                 if (e.target === overlay || e.target.closest('.modal-submit-btn')) overlay.classList.remove('visible');
             });
         });
-
-        function launchConfetti() {
-            const colors = ['#4ade80', '#e0a84e', '#f59e0b', '#f87171', '#38bdf8', '#facc15'];
-            const container = document.createElement('div');
-            container.className = 'confetti-container';
-            document.body.appendChild(container);
-
-            for (let i = 0; i < 90; i++) {
-                const piece = document.createElement('div');
-                piece.className = 'confetti-piece';
-                piece.style.left = `${Math.random() * 100}vw`;
-                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                piece.style.animationDuration = `${2.2 + Math.random() * 1.6}s`;
-                piece.style.animationDelay = `${Math.random() * 0.4}s`;
-                piece.style.transform = `rotate(${Math.random() * 360}deg)`;
-                if (Math.random() > 0.5) piece.style.borderRadius = '50%';
-                container.appendChild(piece);
-            }
-
-            setTimeout(() => container.remove(), 4500);
-        }
 
         const affordModalOverlay = $('affordModalOverlay');
         const affordAmountInput = $('affordAmount');
