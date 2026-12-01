@@ -47,6 +47,11 @@ function clearSession() {
     }
 }
 
+// Refresh tokens are single-use, so a remembered session must follow every refresh.
+supabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'TOKEN_REFRESHED' && session && loadSession()) saveSession(session);
+});
+
 if (process.defaultApp) {
     if (process.argv.length >= 2) {
         app.setAsDefaultProtocolClient(PROTOCOL, process.execPath, [path.resolve(process.argv[1])]);
@@ -429,8 +434,8 @@ if (!gotTheLock) {
             if (mainWindow) {
                 const destination = googleAuthIntent === 'signup' ? 'login.html' : 'dashboard.html';
                 const message = googleAuthIntent === 'signup'
-                    ? 'Success! Directing to login...'
-                    : 'Success! Loading dashboard...';
+                    ? 'Account created. Taking you to log in…'
+                    : 'Signed in. Loading your dashboard…';
                 const delay = googleAuthIntent === 'signup' ? 1500 : 2000;
 
                 mainWindow.webContents.send('google-auth-status', {
