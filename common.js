@@ -491,27 +491,33 @@ async function computeFinancialStats() {
     const todayStr = todayISO();
     const isBeforeStart = todayStr < data.startDate;
     const isBreak = isBeforeStart || todayStr > data.endDate;
-    const months = daysBetween(data.startDate, data.endDate) / 30.44;
+    // Cash on hand is a snapshot from the day it was entered, so the budget runs from then, not the semester start.
+    const budgetStartStr = data.balanceAsOf > data.startDate ? data.balanceAsOf : data.startDate;
+    const months = daysBetween(budgetStartStr, data.endDate) / 30.44;
 
-    const start = new Date(data.startDate + 'T00:00:00');
+    const start = new Date(budgetStartStr + 'T00:00:00');
     const end = new Date(data.endDate + 'T00:00:00');
     const now = new Date(todayStr + 'T00:00:00');
     const effectiveStart = now > start ? now : start;
     const daysRemaining = Math.max(0, Math.round((end - effectiveStart) / (1000 * 60 * 60 * 24)) + 1);
 
     const totalIn = (data.checkingSavings || 0) + (data.financialAidRefund || 0) + (data.parentContribution || 0)
-        + incomeEntries.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        + incomeEntries.filter((e) => e.date >= budgetStartStr).reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
     const totalOut = (data.rentUtilities || 0) * months + (data.oneTimeExpenses || 0);
     const netRemaining = totalIn - totalOut;
 
     const semesterPurchases = purchases.filter((p) => p.date >= data.startDate && p.date <= data.endDate);
     const dailyFunded = semesterPurchases.filter((p) => !isSurplusFunded(p));
     const totalSpent = sumNet(dailyFunded);
-    const totalSpentBeforeToday = sumNet(dailyFunded.filter((p) => p.date < todayStr));
-    const totalSpentOnGoals = sumNet(semesterPurchases.filter(isSurplusFunded));
     const totalPendingReimbursements = semesterPurchases.reduce((sum, p) => sum + pendingReimbursement(p), 0);
 
-    const currentNetRunway = netRemaining - totalSpent - totalSpentOnGoals;
+    // Purchases before the cash snapshot were already paid out of it, so they don't count against the runway.
+    const budgetPurchases = semesterPurchases.filter((p) => p.date >= budgetStartStr);
+    const budgetDailyFunded = budgetPurchases.filter((p) => !isSurplusFunded(p));
+    const totalSpentBeforeToday = sumNet(budgetDailyFunded.filter((p) => p.date < todayStr));
+    const totalSpentOnGoals = sumNet(budgetPurchases.filter(isSurplusFunded));
+
+    const currentNetRunway = netRemaining - sumNet(budgetDailyFunded) - totalSpentOnGoals;
     const runwayRemainingPercent = netRemaining > 0 ? Math.max(0, (currentNetRunway / netRemaining) * 100) : 0;
 
     const weightFactor = data.weekendWeight || 1;
@@ -530,7 +536,7 @@ async function computeFinancialStats() {
 
     const semesterIncome = incomeEntries.filter((e) => e.date >= data.startDate && e.date <= data.endDate);
     const incomeLoggedTotal = semesterIncome.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-    const totalSpentAllSources = totalSpent + totalSpentOnGoals;
+    const totalSpentAllSources = totalSpent + sumNet(semesterPurchases.filter(isSurplusFunded));
 
     return {
         data, purchases, incomeEntries, todayStr, isBeforeStart, isBreak, daysRemaining,

@@ -25,10 +25,15 @@ function applyCurrencySymbolToStaticFields() {
 
 async function syncCurrencyFromAccount() {
     try {
-        const result = await window.electronAPI.getUserData('currency');
-        if (result && result.success && result.value) {
-            localStorage.setItem('currencyCode', result.value);
+        const [currency, muted] = await Promise.all([
+            window.electronAPI.getUserData('currency'),
+            window.electronAPI.getUserData('soundsMuted')
+        ]);
+        if (currency?.success) {
+            if (currency.value) localStorage.setItem('currencyCode', currency.value);
+            else localStorage.removeItem('currencyCode');
         }
+        if (muted?.success) localStorage.setItem('soundsMuted', muted.value === true ? 'true' : 'false');
     } catch (err) {
     }
     applyCurrencySymbolToStaticFields();

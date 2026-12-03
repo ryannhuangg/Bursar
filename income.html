@@ -533,7 +533,7 @@
                 incomeDateInput.value = todayISO();
             }
 
-            await incomeTagPicker.render(entry ? entry.tag || 'Job/Wages' : undefined);
+            await incomeTagPicker.render(entry?.tag || 'Job/Wages');
 
             incomeDateInput.max = todayISO();
 

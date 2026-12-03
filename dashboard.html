@@ -434,10 +434,9 @@
             const container = $('dailySpendCard');
             const stats = await getFinancialStats();
 
-            if (!stats) {
-                container.innerHTML = setupPrompt('Safe Spend Dashboard', 'Complete your financial setup to start tracking your spending.');
-                return;
-            }
+            // Before setup, the semester card is the only call to action.
+            container.style.display = stats ? '' : 'none';
+            if (!stats) return;
 
             const { data, purchases, incomeEntries, todayStr, isBreak, dayLimit, weightFactor } = stats;
             const noBudget = data.noFixedBudget;
@@ -652,10 +651,8 @@
             const container = $('goalCard');
             const stats = await getFinancialStats();
 
-            if (!stats) {
-                container.innerHTML = setupPrompt('Purchase Goal', 'Finish your financial setup first, then set a target purchase to save toward.');
-                return;
-            }
+            container.style.display = stats ? '' : 'none';
+            if (!stats) return;
 
             const noBudget = stats.data.noFixedBudget;
             const goalData = await loadGoalData();
@@ -986,7 +983,7 @@
             submitIncomeBtn.innerText = entry ? 'Save changes' : 'Log income';
             incomeAmountInput.value = entry ? entry.amount : '';
             incomeDescriptionInput.value = entry ? entry.description : '';
-            await incomeTagPicker.render(entry ? entry.tag || 'Job/Wages' : undefined);
+            await incomeTagPicker.render(entry?.tag || 'Job/Wages');
 
             fillSteadyForm(await loadSteadyIncome());
             setSteadyIncomeExpanded(false);

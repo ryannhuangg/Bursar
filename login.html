@@ -90,9 +90,7 @@
             if (response.success) {
                 errorMsg.style.color = "green";
                 errorMsg.innerText = "Signed in. Loading your dashboard…";
-                setTimeout(() => {
-                    window.electronAPI.changePage('dashboard.html');
-                }, 2000);
+                window.electronAPI.changePage('dashboard.html');
             } else {
                 loginBtn.disabled = false;
                 errorMsg.style.color = "red";

@@ -344,6 +344,8 @@
 
         function renderLoanCards(liabilities, purchases) {
             const grid = document.getElementById('loanCardsGrid');
+            // The empty-state card already has its own "Add a loan" button.
+            document.querySelector('.loans-section-header').style.display = liabilities.length ? '' : 'none';
 
             if (liabilities.length === 0) {
                 grid.innerHTML = '';
@@ -506,7 +508,7 @@
                 document.getElementById('loanInterestRate').value = liability.interestRate || '';
                 document.getElementById('loanDueDate').value = liability.dueDate || '';
             } else {
-                titleText.innerText = 'Add a Loan';
+                titleText.innerText = 'Add a loan';
                 submitBtn.innerText = 'Save loan';
                 document.getElementById('loanName').value = '';
                 document.getElementById('loanType').value = 'Student Loan';
@@ -595,7 +597,7 @@
             const amount = Number(paymentAmountInput.value);
             if (amount > 0 && payingLoanBalance != null && amount > payingLoanBalance) {
                 const excess = amount - payingLoanBalance;
-                paymentOverpayNote.innerText = `This is ${formatCurrency(excess)} more than the remaining balance — the extra won't apply to this loan.`;
+                paymentOverpayNote.innerText = `This is ${formatCurrency(excess)} more than the remaining balance of ${formatCurrency(payingLoanBalance)}.`;
                 paymentOverpayNote.style.display = 'block';
             } else {
                 paymentOverpayNote.innerText = '';
@@ -658,6 +660,11 @@
             }
             if (!payingLoanId) {
                 paymentError.innerText = 'Something went wrong - close this and try again.';
+                return;
+            }
+            // Overpaying would charge the budget for money that never reaches the loan.
+            if (payingLoanBalance != null && amount > payingLoanBalance + 0.005) {
+                paymentError.innerText = `You only owe ${formatCurrency(payingLoanBalance)}. Enter that amount or less.`;
                 return;
             }
 

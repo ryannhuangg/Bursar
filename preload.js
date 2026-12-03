@@ -1,5 +1,8 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
+// Per-account settings cached in localStorage must not carry over to the next account on this machine.
+const clearLocalSettings = () => ['currencyCode', 'soundsMuted'].forEach((key) => localStorage.removeItem(key));
+
 contextBridge.exposeInMainWorld('electronAPI', {
     changePage: (pageName) => ipcRenderer.send('navigate-to-page', pageName),
     
@@ -13,7 +16,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
     setUserData: (key, value) => ipcRenderer.invoke('set-user-data', { key, value }),
 
-    signOut: () => ipcRenderer.invoke('supabase-signout'),
+    signOut: () => {
+        clearLocalSettings();
+        return ipcRenderer.invoke('supabase-signout');
+    },
     
     startGoogleAuth: (intent) => ipcRenderer.send('supabase-google-login', intent),
 
@@ -25,7 +31,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
     wipeUserData: () => ipcRenderer.invoke('wipe-user-data'),
 
-    deleteAccount: () => ipcRenderer.invoke('delete-account'),
+    deleteAccount: () => {
+        clearLocalSettings();
+        return ipcRenderer.invoke('delete-account');
+    },
 
     onGoogleAuthStatus: (callback) => ipcRenderer.on('google-auth-status', (event, payload) => callback(payload)),
 

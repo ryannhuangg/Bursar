@@ -75,7 +75,7 @@
                     </div>
 
                     <div class="field" id="financialAidField">
-                        <label for="financialAidRefund">Financial aid <span class="field-hint">(you can add this later with the "Add Income" feature)</span></label>
+                        <label for="financialAidRefund">Financial aid <span class="field-hint">(you can add this later with "Log income" on the dashboard)</span></label>
                         <div class="dollar-input">
                             <span class="dollar-sign">$</span>
                             <input type="number" id="financialAidRefund" min="0" step="1" placeholder="0">
@@ -83,7 +83,7 @@
                     </div>
 
                     <div class="field" id="parentContributionField">
-                        <label for="parentContribution">Family &amp; external support <span class="field-hint">(you can add this later with the "Add Income" feature)</span></label>
+                        <label for="parentContribution">Family &amp; external support <span class="field-hint">(you can add this later with "Log income" on the dashboard)</span></label>
                         <div class="dollar-input">
                             <span class="dollar-sign">$</span>
                             <input type="number" id="parentContribution" min="0" step="1" placeholder="0">
@@ -164,7 +164,7 @@
                                 <span id="breakdownNet">$0</span>
                             </div>
                             <div class="breakdown-row">
-                                <span>Days in semester</span>
+                                <span>Days budgeted</span>
                                 <span id="breakdownDays">0</span>
                             </div>
                         </div>
@@ -264,8 +264,23 @@
             oneTimeExpenses: 0,
             weeklyIncome: 0,
             weekendWeight: 1.5,
-            noFixedBudget: false
+            noFixedBudget: false,
+            balanceAsOf: ''
         };
+
+        let savedSetup = null;
+        const STASH_FIELDS = ['checkingSavings', 'financialAidRefund', 'parentContribution'];
+
+        // Cash on hand is as of the day it was entered; keep the old date only if those amounts are unchanged.
+        function currentBalanceAsOf() {
+            const unchanged = savedSetup && STASH_FIELDS.every((f) => (Number(savedSetup[f]) || 0) === state[f]);
+            return unchanged ? (savedSetup.balanceAsOf || '') : todayISO();
+        }
+
+        function budgetStartDate() {
+            const asOf = currentBalanceAsOf();
+            return asOf > state.startDate ? asOf : state.startDate;
+        }
 
         const PAY_PERIODS_PER_YEAR = {
             weekly: 52,
@@ -397,6 +412,7 @@
         function loadExistingData(callback) {
             loadKey('financial_setup').then((saved) => {
                 if (saved) {
+                    savedSetup = saved;
                     state.startDate = saved.startDate || '';
                     state.endDate = saved.endDate || '';
                     startDateInput.value = state.startDate;
@@ -497,18 +513,20 @@
         function calculate() {
             const days = getDaysInSemester();
             if (days <= 0) {
-                updateDOM(0, 0, 0, 0, 0, 0, 0);
+                updateDOM(0, 0, 0, 0, 0, 0, 0, 0);
                 return;
             }
 
-            const weeks = days / 7;
-            const months = days / 30.44;
+            const budgetStart = budgetStartDate();
+            const budgetDays = budgetStart > state.endDate ? 0 : daysBetween(budgetStart, state.endDate);
+            const weeks = budgetDays / 7;
+            const months = budgetDays / 30.44;
 
             const totalIn = state.checkingSavings + state.financialAidRefund + state.parentContribution + (state.weeklyIncome * weeks);
             const totalOut = (state.rentUtilities * months) + state.oneTimeExpenses;
             const netRemaining = totalIn - totalOut;
 
-            const start = new Date(state.startDate + 'T00:00:00');
+            const start = new Date(budgetStart + 'T00:00:00');
             const end = new Date(state.endDate + 'T00:00:00');
             
             const weightFactor = state.weekendWeight || 1;
@@ -526,12 +544,12 @@
                 exactTotal += (day === 0 || day === 5 || day === 6) ? roundedWeekend : roundedWeekday;
                 d.setDate(d.getDate() + 1);
             }
-            const exactAverage = days > 0 ? exactTotal / days : 0;
+            const exactAverage = budgetDays > 0 ? exactTotal / budgetDays : 0;
 
-            updateDOM(days, totalIn, totalOut, netRemaining, exactAverage, roundedWeekday, roundedWeekend);
+            updateDOM(days, budgetDays, totalIn, totalOut, netRemaining, exactAverage, roundedWeekday, roundedWeekend);
         }
 
-        function updateDOM(days, totalIn, totalOut, netRemaining, averageDaily, weekdaySpend, weekendSpend) {
+        function updateDOM(days, budgetDays, totalIn, totalOut, netRemaining, averageDaily, weekdaySpend, weekendSpend) {
             const budgetRealityGroup = document.getElementById('budgetRealityGroup');
             const noBudgetRealityGroup = document.getElementById('noBudgetRealityGroup');
             const financialReadoutRow = document.getElementById('financialReadoutRow');
@@ -550,7 +568,9 @@
                 noBudgetRealityGroup.classList.add('hidden');
                 financialReadoutRow.classList.remove('hidden');
                 realityHeadlineEl.innerText = "Here's the reality";
-                realitySubEl.innerText = "Your average daily safe spend for the semester.";
+                realitySubEl.innerText = budgetDays < days
+                    ? "Your average daily safe spend from today to the end of the semester."
+                    : "Your average daily safe spend for the semester.";
             }
 
             document.getElementById('previewWeekday').innerText = `${getCurrencySymbol()}${weekdaySpend}`;
@@ -582,7 +602,7 @@
             document.getElementById('breakdownIn').innerText = `${getCurrencySymbol()}${Math.round(totalIn).toLocaleString()}`;
             document.getElementById('breakdownOut').innerText = `${getCurrencySymbol()}${Math.round(totalOut).toLocaleString()}`;
             document.getElementById('breakdownNet').innerText = `${getCurrencySymbol()}${Math.round(netRemaining).toLocaleString()}`;
-            document.getElementById('breakdownDays').innerText = days;
+            document.getElementById('breakdownDays').innerText = budgetDays;
 
             document.getElementById('daysTotalValue').innerText = days;
             document.getElementById('netRunwayValue').innerText = `${getCurrencySymbol()}${Math.round(netRemaining).toLocaleString()}`;
@@ -701,6 +721,7 @@
         finishBtn.addEventListener('click', async () => {
             if (!datesValid()) return;
             finishBtn.disabled = true;
+            state.balanceAsOf = currentBalanceAsOf();
             const saved = await saveKey('financial_setup', state);
             if (!saved) {
                 finishBtn.disabled = false;

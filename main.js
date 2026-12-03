@@ -430,7 +430,7 @@ if (!gotTheLock) {
                 const message = googleAuthIntent === 'signup'
                     ? 'Account created. Taking you to log in…'
                     : 'Signed in. Loading your dashboard…';
-                const delay = googleAuthIntent === 'signup' ? 1500 : 2000;
+                const delay = googleAuthIntent === 'signup' ? 1500 : 0;
 
                 mainWindow.webContents.send('google-auth-status', {
                     status: 'success',
