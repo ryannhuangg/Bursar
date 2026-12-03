@@ -98,6 +98,7 @@ h1 {
     gap: 24px;
     align-items: flex-start;
     flex-wrap: wrap;
+    height: calc(100% - 80px);
 }
 
 .cards-layout .semester-card {
@@ -950,6 +951,10 @@ h1 {
 }
 
 @media (max-width: 800px) {
+    .cards-layout {
+        height: auto;
+    }
+
     .history-content {
         flex-direction: column;
         height: auto;

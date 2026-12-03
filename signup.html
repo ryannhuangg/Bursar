@@ -80,9 +80,9 @@
         const errorMsg = document.getElementById('errorMsg');
 
         loginBtn.addEventListener('click', async () => {
-            const firstName = firstNameInput.value;
-            const lastName = lastNameInput.value;
-            const email = emailInput.value;
+            const firstName = firstNameInput.value.trim();
+            const lastName = lastNameInput.value.trim();
+            const email = emailInput.value.trim();
             const password = passwordInput.value;
             const repeatPassword = repeatPasswordInput.value;
 
@@ -103,7 +103,8 @@
 
             errorMsg.style.color = "";
             errorMsg.innerText = "Signing up...";
-            
+            loginBtn.disabled = true;
+
             const response = await window.electronAPI.attemptSignup(firstName, lastName, email, password);
             
             if (response.success) {
@@ -113,10 +114,15 @@
                     window.electronAPI.changePage('login.html');
                 }, 1500);
             } else {
+                loginBtn.disabled = false;
                 errorMsg.style.color = "red";
                 errorMsg.innerText = /fetch|network/i.test(response.error) ? "Can't reach the server. Check your internet connection." : response.error;
             }
         });
+        [firstNameInput, lastNameInput, emailInput, passwordInput, repeatPasswordInput].forEach((input) => input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') loginBtn.click();
+        }));
+
         googleBtn.addEventListener('click', () => {
             window.electronAPI.startGoogleAuth('signup');
         });

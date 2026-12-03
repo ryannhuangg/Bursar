@@ -618,6 +618,7 @@
         }
 
         function updateVisual() {
+            if (dateWarning.innerText) datesValid();
             calculate();
         }
 
@@ -668,7 +669,20 @@
             return next;
         }
 
+        function datesValid() {
+            const error = !state.startDate || !state.endDate ? 'Pick a start and end date for your semester.'
+                : state.startDate > state.endDate ? 'The semester has to end after it starts.'
+                : '';
+            dateWarning.innerText = error;
+            if (error && currentStep !== 1) {
+                currentStep = 1;
+                showStep(1);
+            }
+            return !error;
+        }
+
         nextBtn.addEventListener('click', () => {
+            if (currentStep === 1 && !datesValid()) return;
             const next = getAdjacentStep(currentStep, 1);
             if (next <= totalSteps) {
                 currentStep = next;
@@ -685,6 +699,7 @@
         });
 
         finishBtn.addEventListener('click', async () => {
+            if (!datesValid()) return;
             finishBtn.disabled = true;
             const saved = await saveKey('financial_setup', state);
             if (!saved) {

@@ -313,7 +313,7 @@ function createTagPicker(container, defaults, storageKey, onChange) {
     container.addEventListener('keydown', (e) => {
         if (!e.target.classList.contains('tag-add-input')) return;
         if (e.key === 'Enter') { e.preventDefault(); commitNewTag(); }
-        if (e.key === 'Escape') { adding = false; render(selected); }
+        if (e.key === 'Escape') { e.preventDefault(); adding = false; render(selected); }
     });
 
     container.addEventListener('focusout', (e) => {
@@ -483,7 +483,8 @@ function getFinancialStats() {
 
 async function computeFinancialStats() {
     const data = await loadKey('financial_setup');
-    if (!data) return null;
+    // Setups saved without dates (older builds allowed it) count as not set up.
+    if (!data?.startDate || !data?.endDate) return null;
 
     const [purchases, incomeEntries] = await Promise.all([loadPurchases(), loadIncome()]);
     if (failedLoads.has('purchases') || failedLoads.has('income')) return null;
@@ -845,7 +846,6 @@ function setupPurchaseUI({ refresh, onLogged = () => {} }) {
             const existing = purchases.find((p) => p.id === id);
             if (existing) {
                 Object.assign(existing, { amount, description, date, tag: tagPicker.selected, fromSurplus });
-                delete existing.liabilityId;
                 if (isSplit) {
                     if (!existing.reimbursement) existing.reimbursementSettled = false;
                     existing.reimbursement = reimbursement;

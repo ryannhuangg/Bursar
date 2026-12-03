@@ -39,6 +39,14 @@ window.addEventListener('online', () => {
 });
 document.addEventListener('DOMContentLoaded', syncConnectionBanner);
 
+// Escape closes the top modal via its close button (or a backdrop click), so each page's reset logic still runs.
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    const overlays = document.querySelectorAll('.modal-overlay.visible');
+    const top = overlays[overlays.length - 1];
+    if (top) (top.querySelector('.modal-close-btn') || top).click();
+});
+
 function friendlyErrorMessage(rawMessage, action) {
     const msg = (rawMessage || '').toLowerCase();
     const networkHints = ['fetch', 'network', 'timeout', 'offline', 'enotfound', 'econnrefused', 'econnreset', 'etimedout'];

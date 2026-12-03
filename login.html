@@ -71,7 +71,7 @@
         const errorMsg = document.getElementById('errorMsg');
 
         loginBtn.addEventListener('click', async () => {
-            const email = emailInput.value;
+            const email = emailInput.value.trim();
             const password = passwordInput.value;
             const rememberMe = rememberMeInput.checked;
 
@@ -83,7 +83,8 @@
 
             errorMsg.style.color = "";
             errorMsg.innerText = "Logging in...";
-            
+            loginBtn.disabled = true;
+
             const response = await window.electronAPI.attemptLogin(email, password, rememberMe);
             
             if (response.success) {
@@ -93,10 +94,15 @@
                     window.electronAPI.changePage('dashboard.html');
                 }, 2000);
             } else {
+                loginBtn.disabled = false;
                 errorMsg.style.color = "red";
                 errorMsg.innerText = /fetch|network/i.test(response.error) ? "Can't reach the server. Check your internet connection." : response.error;
             }
         });
+
+        [emailInput, passwordInput].forEach((input) => input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') loginBtn.click();
+        }));
         
         document.getElementById('forgotBtn').addEventListener('click', async () => {
             const email = emailInput.value.trim();
